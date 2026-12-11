@@ -1,5 +1,5 @@
 // Public Worker base URL only. Never place a provider secret here.
-const ORACLE_ENDPOINT = "";
+const ORACLE_ENDPOINT = "https://tarot.brian-burrahm.workers.dev";
 (() => {
   const el=id=>document.getElementById(id);
   let context=null,history=[],controller=null,epoch=0,pending=null;
