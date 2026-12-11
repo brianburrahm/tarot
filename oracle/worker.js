@@ -16,13 +16,21 @@ async function body(request){
 }
 export default {async fetch(request,env){
   const origin=request.headers.get("Origin");
-  const headers={"Access-Control-Allow-Origin":ORIGIN,"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type","Vary":"Origin","Cache-Control":"no-store"};
+  const headers={"Access-Control-Allow-Origin":ORIGIN,"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type, X-Oracle-Invite","Vary":"Origin","Cache-Control":"no-store"};
   const reply=(status,error)=>new Response(JSON.stringify({error}),{status,headers:{...headers,"Content-Type":"application/json"}});
   if(origin!==ORIGIN)return reply(403,"Origin not allowed.");
   const path=new URL(request.url).pathname;
   if(path!=="/api/read"&&path!=="/api/chat")return reply(404,"Not found.");
   if(request.method==="OPTIONS")return new Response(null,{status:204,headers});
   if(request.method!=="POST")return reply(405,"Use POST.");
+  if(!env.ORACLE_INVITE_CODE)return reply(503,"Invitations not configured.");
+  const supplied=request.headers.get("X-Oracle-Invite")||"";
+  const enc=new TextEncoder();
+  const expected=await crypto.subtle.digest("SHA-256",enc.encode(env.ORACLE_INVITE_CODE));
+  const actual=await crypto.subtle.digest("SHA-256",enc.encode(supplied));
+  const aa=new Uint8Array(actual),bb=new Uint8Array(expected);let diff=0;
+  for(let i=0;i<aa.length;i++)diff|=aa[i]^bb[i];
+  if(diff!==0)return reply(401,"Invitation required.");
   if(!env.LLM_API_KEY||!env.ORACLE_LIMIT)return reply(503,"Reader not configured.");
   if(!(await env.ORACLE_LIMIT.limit({key:request.headers.get("CF-Connecting-IP")||"unknown"})).success)return reply(429,"Try again shortly.");
   let messages;
