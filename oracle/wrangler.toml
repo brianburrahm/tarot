@@ -11,3 +11,7 @@ MAX_OUTPUT_TOKENS = "1000"
 name = "ORACLE_LIMIT"
 namespace_id = "1001"
 simple = { limit = 12, period = 60 }
+
+[[kv_namespaces]]
+binding = "ORACLE_TRANSCRIPTS"
+id = "aa9e73c1d83a461db1edb8e96e551fc8"
