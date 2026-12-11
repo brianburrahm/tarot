@@ -15,11 +15,11 @@ const ORACLE_ENDPOINT = "https://tarot.brian-burrahm.workers.dev";
   let voiceEnabled=true;try{voiceEnabled=localStorage.getItem("tarot-voice")!=="off";}catch{}
   let voiceRequest=null,activeVoice=null,voiceEpoch=0;
   const voiceCache=new Map();
-  const voiceBar=document.createElement("div");voiceBar.style.cssText="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 16px";
+  const voiceBar=document.createElement("div");voiceBar.className="parlor-voice-controls";voiceBar.style.cssText="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 16px";
   const voiceToggle=document.createElement("button");voiceToggle.type="button";voiceToggle.className="secondary";
   const voiceStatus=document.createElement("span");voiceStatus.style.cssText="font-size:12px;color:#c8b6c9;flex:1";voiceStatus.setAttribute("role","status");
   const voiceNote=document.createElement("small");voiceNote.style.cssText="display:block;flex-basis:100%;color:#b9acbd;font-size:11px";voiceNote.textContent="Voice playback sends the oracle's reply to ElevenLabs.";
-  voiceBar.append(voiceToggle,voiceStatus,voiceNote);el("readerMessages").before(voiceBar);
+  voiceBar.append(voiceToggle,voiceStatus,voiceNote);el("readerSpread").after(voiceBar);
   function toggleLabel(){voiceToggle.textContent=voiceEnabled?"♫ Voice on":"♫ Voice off";voiceToggle.setAttribute("aria-pressed",String(voiceEnabled));}
   function stopVoice(clearStatus=true){
     voiceEpoch++;voiceRequest?.abort();voiceRequest=null;player.pause();player.removeAttribute("src");player.load();
@@ -88,7 +88,7 @@ const ORACLE_ENDPOINT = "https://tarot.brian-burrahm.workers.dev";
   }
   function chapter(cards){
     for(const previous of el("readerMessages").querySelectorAll(".reader-chapter")){previous.open=false;previous.classList.remove("current");}
-    const i=cards.length-1,group=document.createElement("details");group.className="reader-chapter current";group.open=true;
+    const i=cards.length-1,group=document.createElement("details");group.className="reader-chapter current";group.dataset.position=String(i+1);group.open=true;
     const heading=document.createElement("summary");heading.className="reader-position";
     const art=document.createElement("img");art.className="reader-card-thumb";art.src=deck[placed[i]].image;art.alt="";art.loading="lazy";art.addEventListener("error",()=>art.hidden=true,{once:true});
     const labels=document.createElement("span");labels.className="reader-position-labels";
