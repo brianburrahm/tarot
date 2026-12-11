@@ -5,8 +5,8 @@ const ORIGIN="https://brianburrahm.github.io";
 const allowed=new Set(CARD_NAMES);
 const valid=(v,n)=>typeof v==="string"&&v.length<=n;
 function context(input){
-  if(!input||!valid(input.question,240)||!valid(input.about_user,4000)||!Array.isArray(input.cards)||input.cards.length!==10||!input.cards.every((c,i)=>c&&allowed.has(c.id)&&c.position===i+1)||new Set(input.cards.map(c=>c.id)).size!==10)throw Error("invalid spread");
-  return {role:"user",content:"Question: "+JSON.stringify(input.question||"General reading")+"\nAbout the querent: "+JSON.stringify(input.about_user)+"\nOpening spread:\n"+input.cards.map((c,i)=>"Position "+(i+1)+" ("+POSITIONS[i]+"): "+c.id).join("\n")};
+  if(!input||!valid(input.question,240)||!valid(input.about_user,4000)||!Array.isArray(input.cards)||input.cards.length<1||input.cards.length>10||!input.cards.every((c,i)=>c&&allowed.has(c.id)&&c.position===i+1)||new Set(input.cards.map(c=>c.id)).size!==10)throw Error("invalid spread");
+  return {role:"user",content:"Question: "+JSON.stringify(input.question||"General reading")+"\nAbout the querent: "+JSON.stringify(input.about_user)+"\nCurrently revealed spread:\n"+input.cards.map((c,i)=>"Position "+(i+1)+" ("+POSITIONS[i]+"): "+c.id).join("\n")};
 }
 async function body(request){
   if(!request.body)throw Error("missing body");
@@ -33,11 +33,11 @@ export default {async fetch(request,env){
   if(diff!==0)return reply(401,"Invitation required.");
   if(!env.LLM_API_KEY||!env.ORACLE_LIMIT)return reply(503,"Reader not configured.");
   if(!(await env.ORACLE_LIMIT.limit({key:request.headers.get("CF-Connecting-IP")||"unknown"})).success)return reply(429,"Try again shortly.");
-  let messages;
-  try{const input=await body(request);messages=[context(input)];
+  let messages,inputMode;
+  try{const input=await body(request);inputMode=input.mode==="reveal"?"reveal":"reply";messages=[context(input)];
     if(path==="/api/chat"){
       const history=input.messages;
-      if(!Array.isArray(history)||history.length<2||history.length>24||history.length%2!==0||!history.every((m,i)=>m&&m.role===(i%2===0?"assistant":"user")&&valid(m.content,m.role==="user"?2000:16000)&&m.content.trim())||history.reduce((sum,m)=>sum+m.content.length,0)>56000)throw Error("invalid history");
+      if(!Array.isArray(history)||history.length<2||history.length>64||history.length%2!==0||!history.every((m,i)=>m&&m.role===(i%2===0?"assistant":"user")&&valid(m.content,m.role==="user"?2000:16000)&&m.content.trim())||history.reduce((sum,m)=>sum+m.content.length,0)>56000)throw Error("invalid history");
       messages.push(...history.map(({role,content})=>({role,content})));
     }
   }catch{return reply(400,"Invalid reading or conversation.");}
@@ -47,7 +47,7 @@ export default {async fetch(request,env){
   const output=new ReadableStream({async start(controller){
     const send=value=>{if(!canceled)controller.enqueue(encoder.encode("data: "+JSON.stringify(value)+"\n\n"));};
     const timer=setTimeout(()=>abort.abort(),90000);
-    try{let any=false;for await(const text of stream(SYSTEM,messages,env,abort.signal)){any=any||Boolean(text.trim());send({type:"text",text});}if(!any)throw Error("empty");send({type:"done"});}
+    try{let any=false;for await(const text of stream(SYSTEM+"\nCurrent turn: "+(inputMode==="reveal"?"A newly revealed card.": "Respond to the querent.") ,messages,env,abort.signal)){any=any||Boolean(text.trim());send({type:"text",text});}if(!any)throw Error("empty");send({type:"done"});}
     catch{if(!canceled)send({type:"error"});}
     finally{clearTimeout(timer);if(!canceled)controller.close();}
   },cancel(){canceled=true;abort.abort();}});
