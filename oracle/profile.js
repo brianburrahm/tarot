@@ -32,11 +32,12 @@ export async function rememberReading(env,input,messages,full){
 }
 const page=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Madame Sosostris | Private dossier</title><style>
 :root{color-scheme:dark}body{background:#211923;color:#f2e4cc;font:16px system-ui;margin:0;padding:24px}main{max-width:700px;margin:auto}h1{font:32px Georgia,serif;color:#e8c78e}label{display:block;margin:18px 0 5px}input:not([type=checkbox]),textarea{box-sizing:border-box;width:100%;background:#302535;color:inherit;border:1px solid #796273;border-radius:7px;padding:12px;font:inherit}textarea{min-height:110px}button{font:inherit;padding:10px 16px;margin:12px 8px 0 0;border:1px solid #b29a76;background:#463247;color:inherit;border-radius:7px}button:disabled{opacity:.5}small,p{color:#d3c2ce}fieldset{border:0;padding:0;margin:0}#status,#saveStatus{min-height:1.5em;white-space:pre-wrap}#status{padding:10px 12px;border:1px solid #796273;border-radius:7px;background:#302535}fieldset:disabled{opacity:.45}
-</style><main><h1>The querent's dossier</h1><p>Private notes for the recording/test invitation only. Guest invitations never load this profile. Use only information the querent has agreed to share with the oracle.</p>
+</style><main><h1>The querent's dossier</h1><p><small>Build 3 · <a style="color:#e8c78e" href="/admin?basic=1">Open basic editor if Unlock fails</a></small></p><p>Private notes for the recording/test invitation only. Guest invitations never load this profile. Use only information the querent has agreed to share with the oracle.</p>
 <label for="key">Separate admin password</label><input id="key" type="password" autocomplete="off"><button id="load">Unlock / reload</button><p id="status" role="status" aria-live="polite">Locked. Enter the admin password and tap Unlock.</p>
 <fieldset id="form" disabled><label for="name">Name or alias</label><input id="name" maxlength="120"><label for="background">Background and circumstances</label><textarea id="background" maxlength="4000"></textarea><label for="themes">Recurring themes and concerns</label><textarea id="themes" maxlength="3000"></textarea><label for="prior">Notes from previous readings</label><textarea id="prior" maxlength="4000"></textarea>
 <label><input id="consent" type="checkbox"> The querent has agreed to use these notes in readings.</label><label><input id="remember" type="checkbox"> Also retain recent conversation context from the last completed ten-card reading (up to 30 days).</label><small>The oracle will acknowledge use of prior context, not present it as supernatural insight. Disabling memory clears the saved context; existing transcript logging is separate.</small><div><button id="save">Save dossier</button><button id="clear">Clear reading memory</button><button id="erase">Delete dossier and memory</button></div><p id="saveStatus" role="status" aria-live="polite"></p></fieldset></main>
 <script>
+(()=>{
 const e=id=>document.getElementById(id), fields=["name","background","themes","prior"],status=t=>{e("status").textContent=t;e("saveStatus").textContent=t;};
 async function api(action,profile){const r=await fetch("/admin/profile",{method:"POST",headers:{"Content-Type":"application/json","X-Oracle-Admin":e("key").value},body:JSON.stringify({action,profile}),cache:"no-store",signal:AbortSignal.timeout(15000)});let v;try{v=await r.json()}catch{throw Error("Worker returned HTTP "+r.status+" instead of JSON. Check the deployment.")}if(!r.ok)throw Error(v.error||("Request failed (HTTP "+r.status+")"));return v;}
 function populate(p){for(const k of fields)e(k).value=p[k]||"";e("consent").checked=!!p.consent;e("remember").checked=!!p.remember;}
@@ -46,10 +47,40 @@ e("save").onclick=()=>run(async()=>{const p={};for(const k of fields)p[k]=e(k).v
 e("clear").onclick=()=>run(async()=>{await api("clear");status("Reading memory cleared.");});
 e("erase").onclick=()=>run(async()=>{if(!confirm("Delete the dossier and reading memory? Existing transcripts are separate."))return;populate((await api("delete")).profile);status("Dossier and memory deleted.");});
 e("key").oninput=()=>{e("form").disabled=true;populate({});status("Locked. Tap Unlock to continue.");};
+})();
 </script></html>`;
 const baseHeaders={"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer","X-Frame-Options":"DENY"};
+
+const htmlEscape=v=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+function basicPage(profile,message,status=200){
+  const p=profile||blank(), unlocked=!!profile;
+  const field=(k,label,area=false)=>'<label>'+label+'</label>'+(area?'<textarea name="'+k+'" maxlength="'+fields[k]+'">'+htmlEscape(p[k])+'</textarea>':'<input name="'+k+'" maxlength="'+fields[k]+'" value="'+htmlEscape(p[k])+'">');
+  const editor=unlocked?field("name","Name or alias")+field("background","Background and circumstances",true)+field("themes","Recurring themes and concerns",true)+field("prior","Notes from previous readings",true)+'<label><input type="checkbox" name="consent" '+(p.consent?"checked":"")+'> Querent agreed to share these notes.</label><label><input type="checkbox" name="remember" '+(p.remember?"checked":"")+'> Remember completed readings for up to 30 days.</label><button name="action" value="save">Save dossier</button> <button name="action" value="clear">Clear memory</button> <button name="action" value="delete">Delete dossier and memory</button>':'<button name="action" value="get">Unlock dossier</button>';
+  const html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Private dossier</title><style>body{background:#211923;color:#f2e4cc;font:16px system-ui;margin:24px}main{max-width:700px;margin:auto}h1{font:32px Georgia;color:#e8c78e}label{display:block;margin:16px 0 6px}input:not([type=checkbox]),textarea{width:100%;box-sizing:border-box;border:1px solid #796273;border-radius:7px;background:#302535;color:#f2e4cc;padding:12px;font:inherit}textarea{min-height:100px}button{background:#463247;color:inherit;border:1px solid #b29a76;border-radius:7px;padding:12px;margin:12px 0;font:inherit}p{line-height:1.5}a{color:#e8c78e}</style><main><h1>The querent’s dossier</h1><p>Basic editor · build 3 · no JavaScript required.</p><p role="status">'+htmlEscape(message)+'</p><form method="post" action="/admin?basic=1"><label>Separate admin password'+(unlocked?' (re-enter to save or change memory)':'')+'</label><input type="password" name="password" autocomplete="current-password" required>'+editor+'</form><p><a href="/admin?basic=1">Lock editor</a></p></main></html>';
+  return new Response(html,{status,headers:{...baseHeaders,"Referrer-Policy":"same-origin","Content-Type":"text/html; charset=utf-8","Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"}});
+}
+async function basicAdmin(request,env){
+  const url=new URL(request.url);
+  if(request.method==="GET")return basicPage(null,"Locked. Enter your admin password.");
+  if(request.method!=="POST")return basicPage(null,"Use the unlock form.",405);
+  if(request.headers.get("Origin")!==url.origin)return basicPage(null,"Origin not allowed. Open this page directly in Chrome.",403);
+  if(Number(request.headers.get("Content-Length")||0)>65000)return basicPage(null,"Form too large.",413);
+  try{
+    const raw=await request.text();if(raw.length>65000)return basicPage(null,"Form too large.",413);
+    const f=new URLSearchParams(raw),action=f.get("action")||"get",password=f.get("password")||"";
+    const profile={};for(const k of Object.keys(fields))profile[k]=f.get(k)||"";profile.consent=f.has("consent");profile.remember=f.has("remember");
+    const headers={"Origin":url.origin,"X-Oracle-Admin":password,"Content-Type":"application/json","CF-Connecting-IP":request.headers.get("CF-Connecting-IP")||"unknown"};
+    const call=async (operation)=>admin(new Request(url.origin+"/admin/profile",{method:"POST",headers,body:JSON.stringify({action:operation,profile})}),env);
+    const res=await call(action),data=await res.json();
+    if(!res.ok)return basicPage(null,data.error||"Request failed.",res.status);
+    if(action==="clear"){const read=await call("get"),d=await read.json();return read.ok?basicPage(d.profile,"Reading memory cleared."):basicPage(null,d.error||"Reload failed.",read.status);}
+    return basicPage(data.profile,action==="get"?"Unlocked. Edit the fields below.":action==="save"?"Dossier saved.":"Dossier and memory deleted.");
+  }catch{return basicPage(null,"The Worker could not process the request. Check its logs.",500);}
+}
+
 export async function admin(request,env){
   const url=new URL(request.url);
+  if(url.pathname==="/admin"&&url.searchParams.get("basic")==="1")return basicAdmin(request,env);
   const reply=(status,obj)=>new Response(JSON.stringify(obj),{status,headers:{...baseHeaders,"Content-Type":"application/json"}});
   if(url.pathname==="/admin"&&request.method==="GET")return new Response(page,{headers:{...baseHeaders,"Content-Type":"text/html; charset=utf-8","Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"}});
   if(url.pathname!=="/admin/profile"||request.method!=="POST")return reply(404,{error:"Not found."});
