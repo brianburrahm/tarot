@@ -1,8 +1,10 @@
 name = "tarot"
 main = "worker.js"
+keep_vars = true
 compatibility_date = "2026-12-10"
 
 [vars]
+ELEVENLABS_VOICE_ID = "m4WMWThfi8TMuoeVS0EL"
 LLM_PROVIDER = "anthropic"
 LLM_MODEL = "claude-sonnet-4-6"
 MAX_OUTPUT_TOKENS = "1000"
