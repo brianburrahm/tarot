@@ -5,7 +5,7 @@ const ORIGIN="https://brianburrahm.github.io";
 const allowed=new Set(CARD_NAMES);
 const valid=(v,n)=>typeof v==="string"&&v.length<=n;
 function context(input){
-  if(!input||!valid(input.question,240)||!valid(input.about_user,4000)||!Array.isArray(input.cards)||input.cards.length<1||input.cards.length>10||!input.cards.every((c,i)=>c&&allowed.has(c.id)&&c.position===i+1)||new Set(input.cards.map(c=>c.id)).size!==10)throw Error("invalid spread");
+  if(!input||!valid(input.question,240)||!valid(input.about_user,4000)||!Array.isArray(input.cards)||input.cards.length<1||input.cards.length>10||!input.cards.every((c,i)=>c&&allowed.has(c.id)&&c.position===i+1)||new Set(input.cards.map(c=>c.id)).size!==input.cards.length)throw Error("invalid spread");
   return {role:"user",content:"Question: "+JSON.stringify(input.question||"General reading")+"\nAbout the querent: "+JSON.stringify(input.about_user)+"\nCurrently revealed spread:\n"+input.cards.map((c,i)=>"Position "+(i+1)+" ("+POSITIONS[i]+"): "+c.id).join("\n")};
 }
 async function body(request){
