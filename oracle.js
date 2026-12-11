@@ -2,6 +2,10 @@
 const ORACLE_ENDPOINT = "https://tarot.brian-burrahm.workers.dev";
 (() => {
   const el=id=>document.getElementById(id);
+  let invite=sessionStorage.getItem("tarot-invite")||"";
+  const fragment=new URLSearchParams(location.hash.slice(1));
+  if(fragment.has("invite")){invite=fragment.get("invite");sessionStorage.setItem("tarot-invite",invite);historyReplace();}
+  function historyReplace(){window.history.replaceState(null,"",location.pathname+location.search);}
   let context=null,history=[],controller=null,epoch=0,pending=null;
   const status=msg=>el("readerStatus").textContent=msg;
   const lock=busy=>{el("readerSend").disabled=busy;el("readerInput").disabled=busy;el("readerRetry").disabled=busy};
@@ -13,7 +17,9 @@ const ORACLE_ENDPOINT = "https://tarot.brian-burrahm.workers.dev";
   function reset(){epoch++;controller?.abort();controller=null;context=null;history=[];pending=null;el("readerMessages").replaceChildren();el("readerForm").hidden=true;el("readerRetry").hidden=true;el("readerInput").value="";status("");lock(false);}
   async function stream(path,payload,onText,signal){
     if(!/^https:\/\/[^/]+/.test(ORACLE_ENDPOINT))throw Error("not-configured");
-    const r=await fetch(ORACLE_ENDPOINT.replace(/\/+$/,"")+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal});
+    if(!invite){invite=(window.prompt("Enter your private tarot invitation code")||"").trim();if(!invite)throw Error("invite-required");sessionStorage.setItem("tarot-invite",invite);}
+    const r=await fetch(ORACLE_ENDPOINT.replace(/\/+$/,"")+path,{method:"POST",headers:{"Content-Type":"application/json","X-Oracle-Invite":invite},body:JSON.stringify(payload),signal});
+    if(r.status===401){invite="";sessionStorage.removeItem("tarot-invite");throw Error("invite-required");}
     if(!r.ok||!r.body)throw Error("request-failed");
     const reader=r.body.getReader(),decoder=new TextDecoder();let buffer="",done=false;
     try{
@@ -34,7 +40,7 @@ const ORACLE_ENDPOINT = "https://tarot.brian-burrahm.workers.dev";
       if(current!==epoch)return;if(!full.trim())throw Error("empty");
       history.push({role:"assistant",content:full});pending=null;status("");el("readerForm").hidden=false;
       trackPlay(kind==="read"?"tarot_oracle_complete":"tarot_oracle_reply");
-    }catch(e){if(current!==epoch)return;out.box.remove();status(e.message==="not-configured"?"Madame Sosostris is not connected just yet. Your cards are still here.":"The line to the other side has gone quiet. Your cards haven't moved. Try again?");el("readerRetry").hidden=false;}
+    }catch(e){if(current!==epoch)return;out.box.remove();status(e.message==="invite-required"?"A valid private invitation is required. Retry to enter your code.":e.message==="not-configured"?"Madame Sosostris is not connected just yet. Your cards are still here.":"The line to the other side has gone quiet. Your cards haven't moved. Try again?");el("readerRetry").hidden=false;}
     finally{if(current===epoch){controller=null;lock(false)}}
   }
   function start(){if(context||placed.length!==10)return;context={question:el("question").value.trim(),about_user:el("aboutUser").value.trim(),cards:placed.map((n,i)=>({id:deck[n].name,position:i+1}))};pending="read";el("questionWrap").hidden=true;el("questionToggle").setAttribute("aria-expanded","false");el("finish").hidden=false;el("finish").scrollIntoView({behavior:"smooth",block:"start"});run("read");}
