@@ -30,11 +30,17 @@ export default {async fetch(request,env){
   const actual=await crypto.subtle.digest("SHA-256",enc.encode(supplied));
   const aa=new Uint8Array(actual),bb=new Uint8Array(expected);let diff=0;
   for(let i=0;i<aa.length;i++)diff|=aa[i]^bb[i];
-  if(diff!==0)return reply(401,"Invitation required.");
+  const recording=diff===0;
+  if(!recording){
+    if(!env.ORACLE_GUEST_CODE)return reply(401,"Invitation required.");
+    const guest=new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode(env.ORACLE_GUEST_CODE)));
+    let gd=0;for(let i=0;i<aa.length;i++)gd|=aa[i]^guest[i];
+    if(gd!==0)return reply(401,"Invitation required.");
+  }
   if(!env.LLM_API_KEY||!env.ORACLE_LIMIT)return reply(503,"Reader not configured.");
   if(!(await env.ORACLE_LIMIT.limit({key:request.headers.get("CF-Connecting-IP")||"unknown"})).success)return reply(429,"Try again shortly.");
-  let messages,inputMode;
-  try{const input=await body(request);inputMode=input.mode==="reveal"?"reveal":"reply";messages=[context(input)];
+  let messages,inputMode,input;
+  try{input=await body(request);inputMode=input.mode==="reveal"?"reveal":"reply";messages=[context(input)];
     if(path==="/api/chat"){
       const history=input.messages;
       if(!Array.isArray(history)||history.length<2||history.length>64||history.length%2!==0||!history.every((m,i)=>m&&m.role===(i%2===0?"assistant":"user")&&valid(m.content,m.role==="user"?2000:16000)&&m.content.trim())||history.reduce((sum,m)=>sum+m.content.length,0)>56000)throw Error("invalid history");
@@ -47,7 +53,13 @@ export default {async fetch(request,env){
   const output=new ReadableStream({async start(controller){
     const send=value=>{if(!canceled)controller.enqueue(encoder.encode("data: "+JSON.stringify(value)+"\n\n"));};
     const timer=setTimeout(()=>abort.abort(),90000);
-    try{let any=false;for await(const text of stream(SYSTEM+"\nCurrent turn: "+(inputMode==="reveal"?"A newly revealed card.": "Respond to the querent.") ,messages,env,abort.signal)){any=any||Boolean(text.trim());send({type:"text",text});}if(!any)throw Error("empty");send({type:"done"});}
+    try{let any=false,full="";for await(const text of stream(SYSTEM+"\nCurrent turn: "+(inputMode==="reveal"?"A newly revealed card.": "Respond to the querent.") ,messages,env,abort.signal)){full+=text;any=any||Boolean(text.trim());send({type:"text",text});}if(!any)throw Error("empty");if(!canceled&&recording&&env.ORACLE_TRANSCRIPTS){
+      const id=typeof input.reading_id==="string"&&/^[a-f0-9-]{36}$/.test(input.reading_id)?input.reading_id:crypto.randomUUID();
+      const timestamp=new Date().toISOString();
+      try{await env.ORACLE_TRANSCRIPTS.put("reading:"+id+":"+timestamp+":"+crypto.randomUUID(),JSON.stringify({reading_id:id,timestamp,question:input.question,about_user:input.about_user,cards:input.cards.map(c=>({...c,meaning:POSITIONS[c.position-1]})),messages:[...messages.slice(1),{role:"assistant",content:full}]}),{expirationTtl:2592000});}
+      catch{console.error("Private transcript write failed");send({type:"recording_warning"});}
+    }else if(recording&&!env.ORACLE_TRANSCRIPTS){send({type:"recording_warning"});}
+    send({type:"done"});}
     catch{if(!canceled)send({type:"error"});}
     finally{clearTimeout(timer);if(!canceled)controller.close();}
   },cancel(){canceled=true;abort.abort();}});
