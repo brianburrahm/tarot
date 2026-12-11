@@ -8,7 +8,7 @@ const ORACLE_ENDPOINT = "https://tarot.brian-burrahm.workers.dev";
   function historyReplace(){window.history.replaceState(null,"",location.pathname+location.search);}
   let recordingWarning=false,context=null,history=[],controller=null,epoch=0,pending=null;
   const status=msg=>el("readerStatus").textContent=msg;
-  const lock=busy=>{el("readerSend").disabled=busy;el("readerInput").disabled=busy;el("readerRetry").disabled=busy;syncRitual();updateNext()};
+  const lock=busy=>{if(busy&&activeDictation?.id==="readerInput")stopDictation(true);const mic=el("readerInputMic");if(mic)mic.disabled=busy||Boolean(pending);el("readerSend").disabled=busy||Boolean(pending)||activeDictation?.id==="readerInput";el("readerInput").disabled=busy;el("readerRetry").disabled=busy;syncRitual();updateNext()};
 
   // One audio player for the whole reading; replay reuses audio already generated.
   const player=new Audio();player.preload="none";
@@ -31,6 +31,7 @@ const ORACLE_ENDPOINT = "https://tarot.brian-burrahm.workers.dev";
   player.addEventListener("ended",()=>{if(!activeVoice)return;activeVoice.textContent="↻ Replay";activeVoice.setAttribute("aria-label","Replay oracle reply");activeVoice=null;voiceStatus.textContent="";});
   async function speak(text,grant,button,manual=false){
     if(!manual&&!voiceEnabled)return;
+    if(activeDictation?.id==="readerInput"){if(!manual)return;stopDictation(true);}
     if(activeVoice===button){stopVoice();return;}
     stopVoice();const serial=voiceEpoch;activeVoice=button;button.textContent="■ Stop";button.setAttribute("aria-label","Stop oracle audio");
     const key=grant.signature;let url=voiceCache.get(key);
@@ -97,7 +98,7 @@ const ORACLE_ENDPOINT = "https://tarot.brian-burrahm.workers.dev";
     labels.append(title,card,meaning);heading.append(art,labels);activeChapter=document.createElement("div");activeChapter.className="reader-chapter-messages";group.append(heading,activeChapter);el("readerMessages").prepend(group);
     const badge=el("readerProgress");if(badge)badge.textContent=(i+1)+" / 10 cards revealed";
   }
-  function reset(){resetVoice();epoch++;controller?.abort();controller=null;context=null;history=[];pending=null;activeChapter=null;el("readerMessages").replaceChildren();if(el("readerProgress"))el("readerProgress").textContent="";el("readerForm").hidden=true;el("readerRetry").hidden=true;el("readerInput").value="";status("");lock(false);next.hidden=true;}
+  function reset(){if(activeDictation?.id==="readerInput")stopDictation(true);if(el("readerInputDictStatus"))dictStatus("readerInput","");resetVoice();epoch++;controller?.abort();controller=null;context=null;history=[];pending=null;activeChapter=null;el("readerMessages").replaceChildren();if(el("readerProgress"))el("readerProgress").textContent="";el("readerForm").hidden=true;el("readerRetry").hidden=true;el("readerInput").value="";status("");lock(false);next.hidden=true;}
   async function stream(path,payload,onText,signal){
     let voiceGrant=null;
     if(!/^https:\/\/[^/]+/.test(ORACLE_ENDPOINT))throw Error("not-configured");
@@ -117,7 +118,7 @@ const ORACLE_ENDPOINT = "https://tarot.brian-burrahm.workers.dev";
   }
   async function run(kind){
     if(controller||!context)return;
-    stopVoice();recordingWarning=false;const current=epoch, c=new AbortController();controller=c;lock(true);el("readerRetry").hidden=true;status("Madame Sosostris is considering your cards…");
+    if(activeDictation?.id==="readerInput")stopDictation(true);if(el("readerInputDictStatus"))dictStatus("readerInput","");stopVoice();recordingWarning=false;const current=epoch, c=new AbortController();controller=c;lock(true);el("readerRetry").hidden=true;status("Madame Sosostris is considering your cards…");
     const out=message("assistant","");let full="";out.body.textContent="The cards are speaking…";
     const payload=kind==="read"?{...context,mode:"reveal"}:{...context,mode:kind==="reveal"?"reveal":"reply",messages:history};
     try{
@@ -131,9 +132,9 @@ const ORACLE_ENDPOINT = "https://tarot.brian-burrahm.workers.dev";
   }
   function start(){if(!placed.length||controller||pending||context?.cards.length===placed.length)return;const cards=placed.map((n,i)=>({id:deck[n].name,position:i+1}));if(!context){context={reading_id:crypto.randomUUID(),question:el("question").value.trim(),about_user:el("aboutUser").value.trim(),cards};pending="read";}else{context.cards=cards;history.push({role:"user",content:"[Next card revealed: "+cards.at(-1).id+".]"});pending="reveal";}chapter(cards);el("questionWrap").hidden=true;el("questionToggle").setAttribute("aria-expanded","false");el("finish").hidden=false;el("finish").scrollIntoView({behavior:"smooth",block:"start"});run(pending);}
   el("readerRetry").onclick=()=>{if(pending)run(pending)};
-  el("readerForm").addEventListener("submit",e=>{e.preventDefault();const input=el("readerInput");const value=input.value.trim();if(!value||controller||pending)return;
+  el("readerForm").addEventListener("submit",e=>{e.preventDefault();if(activeDictation?.id==="readerInput"){stopDictation();return;}const input=el("readerInput");const value=input.value.trim();if(!value||controller||pending)return;
     if(history.length>=43 && placed.length<10 || history.length>=63){status("This reading has reached its conversation limit. Start a new reading whenever you're ready.");return;}
     history.push({role:"user",content:value});message("user",value);input.value="";pending="chat";run("chat");});
   const next=document.createElement("button");next.type="button";next.className="secondary";next.textContent="Reveal next card ✧";el("readerForm").after(next);next.id="readerNext";next.onclick=()=>{if(!controller&&!pending&&placed.length<10){el("board").scrollIntoView({behavior:"smooth",block:"center"});el("deckControl").click();}};const updateNext=()=>{next.hidden=!placed.length||placed.length>=10;next.disabled=Boolean(controller||pending);}; 
-  window.tarotReader={start,reset,blocked:()=>Boolean(controller||pending)};updateNext();if(placed.length)start();
+  window.tarotReader={start,reset,stopVoice,blocked:()=>Boolean(controller||pending)};updateNext();if(placed.length)start();
 })();
