@@ -15,6 +15,45 @@ async function body(request){
   try{while(true){const p=await r.read();if(p.done)break;size+=p.value.byteLength;if(size>85000)throw Error("body too large");raw+=decoder.decode(p.value,{stream:true});}raw+=decoder.decode();return JSON.parse(raw);}
   finally{await r.cancel().catch(()=>{});r.releaseLock()}
 }
+
+const voiceReady=env=>Boolean(env.ELEVENLABS_API_KEY&&/^[A-Za-z0-9_-]{1,80}$/.test(env.ELEVENLABS_VOICE_ID||""));
+const voiceText=text=>text.replace(/[*_#]/g,"").trim();
+const voiceEncoder=new TextEncoder();
+async function voiceKey(env){
+  return crypto.subtle.importKey("raw",voiceEncoder.encode(env.ELEVENLABS_API_KEY),{name:"HMAC",hash:"SHA-256"},false,["sign","verify"]);
+}
+function voiceData(text,expires,invite){return voiceEncoder.encode(JSON.stringify(["oracle-voice-v1",invite,expires,text]));}
+async function issueVoiceGrant(env,text,invite){
+  if(!voiceReady(env)||!text.trim()||text.length>10000)return null;
+  const expires=Math.floor(Date.now()/1000)+7200;
+  const sig=new Uint8Array(await crypto.subtle.sign("HMAC",await voiceKey(env),voiceData(text,expires,invite)));
+  return {expires,signature:Array.from(sig,b=>b.toString(16).padStart(2,"0")).join("")};
+}
+async function speech(request,env,invite,headers,reply){
+  if(!voiceReady(env))return reply(503,"Voice not configured. Check ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID.");
+  let text,expires,signature;
+  try{({text,expires,signature}=await body(request));}catch{return reply(400,"Invalid voice request.");}
+  const now=Math.floor(Date.now()/1000);
+  if(!valid(text,10000)||!text.trim()||!Number.isInteger(expires)||expires<now||expires>now+7200||typeof signature!=="string"||!/^[0-9a-f]{64}$/.test(signature))return reply(400,"Voice permission expired or invalid.");
+  const sig=Uint8Array.from(signature.match(/../g),h=>parseInt(h,16));
+  if(!await crypto.subtle.verify("HMAC",await voiceKey(env),sig,voiceData(text,expires,invite)))return reply(403,"Voice permission invalid.");
+  if(!(await env.ORACLE_LIMIT.limit({key:"voice:"+(request.headers.get("CF-Connecting-IP")||"unknown")})).success)return reply(429,"Voice rate limit. Try again shortly.");
+  const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),25000);
+  request.signal.addEventListener("abort",()=>abort.abort(),{once:true});
+  try{
+    const url="https://api.elevenlabs.io/v1/text-to-speech/"+encodeURIComponent(env.ELEVENLABS_VOICE_ID)+"?output_format=mp3_44100_128";
+    const upstream=await fetch(url,{method:"POST",headers:{"xi-api-key":env.ELEVENLABS_API_KEY,"Content-Type":"application/json","Accept":"audio/mpeg"},body:JSON.stringify({text:voiceText(text),model_id:"eleven_flash_v2_5",voice_settings:{stability:0.42,similarity_boost:0.78,speed:0.94}}),signal:abort.signal});
+    if(!upstream.ok){
+      console.error("ElevenLabs request failed",upstream.status);
+      return reply(502,upstream.status===401||upstream.status===403?"ElevenLabs refused the key or voice. Check Text to Speech access and add the voice to My Voices.":upstream.status===429?"ElevenLabs quota or rate limit reached.":"ElevenLabs voice generation failed (HTTP "+upstream.status+").");
+    }
+    const audio=await upstream.arrayBuffer();
+    if(!audio.byteLength)return reply(502,"ElevenLabs returned no audio.");
+    return new Response(audio,{headers:{...headers,"Content-Type":"audio/mpeg","X-Content-Type-Options":"nosniff"}});
+  }catch{return reply(502,"Voice connection interrupted or timed out.");}
+  finally{clearTimeout(timer);}
+}
+
 export default {async fetch(request,env){
   const route=new URL(request.url).pathname;
   if(route==="/admin"||route==="/admin/profile")return admin(request,env);
@@ -23,7 +62,7 @@ export default {async fetch(request,env){
   const reply=(status,error)=>new Response(JSON.stringify({error}),{status,headers:{...headers,"Content-Type":"application/json"}});
   if(origin!==ORIGIN)return reply(403,"Origin not allowed.");
   const path=new URL(request.url).pathname;
-  if(path!=="/api/read"&&path!=="/api/chat")return reply(404,"Not found.");
+  if(path!=="/api/read"&&path!=="/api/chat"&&path!=="/api/speech")return reply(404,"Not found.");
   if(request.method==="OPTIONS")return new Response(null,{status:204,headers});
   if(request.method!=="POST")return reply(405,"Use POST.");
   if(!env.ORACLE_INVITE_CODE)return reply(503,"Invitations not configured.");
@@ -41,6 +80,7 @@ export default {async fetch(request,env){
     if(gd!==0)return reply(401,"Invitation required.");
   }
   if(!env.LLM_API_KEY||!env.ORACLE_LIMIT)return reply(503,"Reader not configured.");
+  if(path==="/api/speech")return speech(request,env,supplied,headers,reply);
   if(!(await env.ORACLE_LIMIT.limit({key:request.headers.get("CF-Connecting-IP")||"unknown"})).success)return reply(429,"Try again shortly.");
   let messages,inputMode,input;
   try{input=await body(request);inputMode=input.mode==="reveal"?"reveal":"reply";messages=[context(input)];
@@ -66,6 +106,7 @@ export default {async fetch(request,env){
       catch{console.error("Private transcript write failed");send({type:"recording_warning"});}
     }else if(recording&&!env.ORACLE_TRANSCRIPTS){send({type:"recording_warning"});}
     if(!canceled&&recording&&env.ORACLE_TRANSCRIPTS){try{await rememberReading(env,input,messages,full);}catch{console.error("Private reading memory write failed");send({type:"recording_warning"});}}
+    try{const grant=await issueVoiceGrant(env,full,supplied);send(grant?{type:"voice_grant",...grant}:{type:"voice_unavailable"});}catch{send({type:"voice_unavailable"});}
     send({type:"done"});}
     catch{if(!canceled)send({type:"error"});}
     finally{clearTimeout(timer);if(!canceled)controller.close();}
