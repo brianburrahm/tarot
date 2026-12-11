@@ -9,12 +9,40 @@ const ORACLE_ENDPOINT = "https://tarot.brian-burrahm.workers.dev";
   let recordingWarning=false,context=null,history=[],controller=null,epoch=0,pending=null;
   const status=msg=>el("readerStatus").textContent=msg;
   const lock=busy=>{el("readerSend").disabled=busy;el("readerInput").disabled=busy;el("readerRetry").disabled=busy;syncRitual();updateNext()};
-  function message(role,text){
-    const box=document.createElement("div");box.className="reader-message "+role;
-    const name=document.createElement("strong");name.textContent=role==="user"?"You":"Madame Sosostris";
-    const body=document.createElement("div");body.textContent=text;box.append(name,body);el("readerMessages").append(box);return {box,body};
+  let activeChapter=null;
+  // Render only a small, safe subset of Markdown using DOM text nodes.
+  function inlineText(node,text){
+    const pattern=/\*\*([^*\n]+)\*\*|\*([^*\n]+)\*|_([^_\n]+)_/g;
+    let cursor=0;for(const m of text.matchAll(pattern)){node.append(document.createTextNode(text.slice(cursor,m.index)));const part=document.createElement(m[1]?"b":"em");part.textContent=m[1]||m[2]||m[3];node.append(part);cursor=m.index+m[0].length;}node.append(document.createTextNode(text.slice(cursor)));
   }
-  function reset(){epoch++;controller?.abort();controller=null;context=null;history=[];pending=null;el("readerMessages").replaceChildren();el("readerForm").hidden=true;el("readerRetry").hidden=true;el("readerInput").value="";status("");lock(false);next.hidden=true;}
+  function format(body,text){
+    const fragment=document.createDocumentFragment();
+    for(const block of text.trim().split(/\n\s*\n/)){
+      if(!block)continue;
+      if(/^\s*[-*_]{3,}\s*$/.test(block)){fragment.append(document.createElement("hr"));continue;}
+      const lines=block.split("\n");
+      if(lines.every(line=>/^\s*[-*]\s+/.test(line))){const list=document.createElement("ul");for(const line of lines){const li=document.createElement("li");inlineText(li,line.replace(/^\s*[-*]\s+/,""));list.append(li);}fragment.append(list);continue;}
+      const p=document.createElement("p");inlineText(p,block.replace(/^#{1,6}\s+/,""));fragment.append(p);
+    }body.replaceChildren(fragment);
+  }
+  function message(role,text){
+    const box=document.createElement("article");box.className="reader-message "+role;
+    const name=document.createElement("div");name.className="reader-speaker";name.textContent=role==="user"?"You":"Madame Sosostris";
+    const body=document.createElement("div");body.className="reader-text";if(role==="user")body.textContent=text;else format(body,text);box.append(name,body);(activeChapter||el("readerMessages")).prepend(box);return {box,body};
+  }
+  function chapter(cards){
+    for(const previous of el("readerMessages").querySelectorAll(".reader-chapter")){previous.open=false;previous.classList.remove("current");}
+    const i=cards.length-1,group=document.createElement("details");group.className="reader-chapter current";group.open=true;
+    const heading=document.createElement("summary");heading.className="reader-position";
+    const art=document.createElement("img");art.className="reader-card-thumb";art.src=deck[placed[i]].image;art.alt="";art.loading="lazy";art.addEventListener("error",()=>art.hidden=true,{once:true});
+    const labels=document.createElement("span");labels.className="reader-position-labels";
+    const title=document.createElement("span");title.className="reader-position-number";title.textContent="Card "+(i+1)+" of 10 · "+positions[i][0];
+    const card=document.createElement("span");card.className="reader-card-title";card.textContent=cards[i].id;
+    const meaning=document.createElement("span");meaning.className="reader-position-meaning";meaning.textContent=positions[i][1];
+    labels.append(title,card,meaning);heading.append(art,labels);activeChapter=document.createElement("div");activeChapter.className="reader-chapter-messages";group.append(heading,activeChapter);el("readerMessages").prepend(group);
+    const badge=el("readerProgress");if(badge)badge.textContent=(i+1)+" / 10 cards revealed";
+  }
+  function reset(){epoch++;controller?.abort();controller=null;context=null;history=[];pending=null;activeChapter=null;el("readerMessages").replaceChildren();if(el("readerProgress"))el("readerProgress").textContent="";el("readerForm").hidden=true;el("readerRetry").hidden=true;el("readerInput").value="";status("");lock(false);next.hidden=true;}
   async function stream(path,payload,onText,signal){
     if(!/^https:\/\/[^/]+/.test(ORACLE_ENDPOINT))throw Error("not-configured");
     if(!invite){invite=(window.prompt("Enter your private tarot invitation code")||"").trim();if(!invite)throw Error("invite-required");sessionStorage.setItem("tarot-invite",invite);}
@@ -34,21 +62,21 @@ const ORACLE_ENDPOINT = "https://tarot.brian-burrahm.workers.dev";
   async function run(kind){
     if(controller||!context)return;
     recordingWarning=false;const current=epoch, c=new AbortController();controller=c;lock(true);el("readerRetry").hidden=true;status("Madame Sosostris is considering your cards…");
-    const out=message("assistant","");let full="";
+    const out=message("assistant","");let full="";out.body.textContent="The cards are speaking…";
     const payload=kind==="read"?{...context,mode:"reveal"}:{...context,mode:kind==="reveal"?"reveal":"reply",messages:history};
     try{
-      await stream(kind==="read"?"/api/read":"/api/chat",payload,t=>{if(current!==epoch)return;full+=t;out.body.textContent=full;},c.signal);
+      await stream(kind==="read"?"/api/read":"/api/chat",payload,t=>{if(current!==epoch)return;full+=t;format(out.body,full);},c.signal);
       if(current!==epoch)return;if(!full.trim())throw Error("empty");
       history.push({role:"assistant",content:full});pending=null;status(recordingWarning?"Private transcript was not saved.":"");el("readerForm").hidden=false;
       trackPlay(kind==="read"?"tarot_oracle_complete":"tarot_oracle_reply");
     }catch(e){if(current!==epoch)return;out.box.remove();status(e.message==="rate-limit"?"Give the reader a moment, then try again.":e.message==="invite-required"?"A valid private invitation is required. Retry to enter your code.":e.message==="not-configured"?"Madame Sosostris is not connected just yet. Your cards are still here.":"The line to the other side has gone quiet. Your cards haven't moved. Try again?");el("readerRetry").hidden=false;}
     finally{if(current===epoch){controller=null;lock(false)}}
   }
-  function start(){if(!placed.length||controller||pending||context?.cards.length===placed.length)return;const cards=placed.map((n,i)=>({id:deck[n].name,position:i+1}));if(!context){context={reading_id:crypto.randomUUID(),question:el("question").value.trim(),about_user:el("aboutUser").value.trim(),cards};pending="read";}else{context.cards=cards;history.push({role:"user",content:"[Next card revealed: "+cards.at(-1).id+".]"});pending="reveal";}const i=cards.length-1;const heading=document.createElement("div");heading.className="reader-position";heading.style.cssText="border-top:1px solid #8d6b63;padding:14px 0 8px;margin-top:16px";const title=document.createElement("strong");title.style.cssText="display:block;color:#e9cba0;font-size:16px";title.textContent="Card "+(i+1)+" of 10 · "+positions[i][0];const meaning=document.createElement("div");meaning.style.cssText="font-size:13px;color:#b9acbd;margin:4px 0";meaning.textContent=positions[i][1];const card=document.createElement("div");card.style.cssText="font:22px Georgia,serif;margin-top:8px";card.textContent=cards[i].id;heading.append(title,meaning,card);el("readerMessages").append(heading);el("questionWrap").hidden=true;el("questionToggle").setAttribute("aria-expanded","false");el("finish").hidden=false;el("finish").scrollIntoView({behavior:"smooth",block:"start"});run(pending);}
+  function start(){if(!placed.length||controller||pending||context?.cards.length===placed.length)return;const cards=placed.map((n,i)=>({id:deck[n].name,position:i+1}));if(!context){context={reading_id:crypto.randomUUID(),question:el("question").value.trim(),about_user:el("aboutUser").value.trim(),cards};pending="read";}else{context.cards=cards;history.push({role:"user",content:"[Next card revealed: "+cards.at(-1).id+".]"});pending="reveal";}chapter(cards);el("questionWrap").hidden=true;el("questionToggle").setAttribute("aria-expanded","false");el("finish").hidden=false;el("finish").scrollIntoView({behavior:"smooth",block:"start"});run(pending);}
   el("readerRetry").onclick=()=>{if(pending)run(pending)};
   el("readerForm").addEventListener("submit",e=>{e.preventDefault();const input=el("readerInput");const value=input.value.trim();if(!value||controller||pending)return;
     if(history.length>=43 && placed.length<10 || history.length>=63){status("This reading has reached its conversation limit. Start a new reading whenever you're ready.");return;}
     history.push({role:"user",content:value});message("user",value);input.value="";pending="chat";run("chat");});
-  const next=document.createElement("button");next.type="button";next.className="secondary";next.textContent="Reveal next card";el("readerForm").after(next);next.onclick=()=>{if(!controller&&!pending&&placed.length<10){el("board").scrollIntoView({behavior:"smooth",block:"center"});el("deckControl").click();}};const updateNext=()=>{next.hidden=!placed.length||placed.length>=10;next.disabled=Boolean(controller||pending);}; 
+  const next=document.createElement("button");next.type="button";next.className="secondary";next.textContent="Reveal next card ✧";el("readerForm").after(next);next.id="readerNext";next.onclick=()=>{if(!controller&&!pending&&placed.length<10){el("board").scrollIntoView({behavior:"smooth",block:"center"});el("deckControl").click();}};const updateNext=()=>{next.hidden=!placed.length||placed.length>=10;next.disabled=Boolean(controller||pending);}; 
   window.tarotReader={start,reset,blocked:()=>Boolean(controller||pending)};updateNext();if(placed.length)start();
 })();
