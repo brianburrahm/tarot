@@ -26,7 +26,7 @@ export async function profileContext(env,readingId){
 }
 export async function rememberReading(env,input,messages,full){
   const p=await loadProfile(env);
-  if(!p?.consent||!p.remember)return;
+  if(!p?.consent||!p.remember||input.cards.length!==10)return;
   const recent=messages.slice(1).filter(m=>m.role==="user"&&!m.content.startsWith("[Next card revealed:")).slice(-6).map(m=>m.content.slice(0,650));
   await env.ORACLE_TRANSCRIPTS.put(MEMORY,JSON.stringify({reading_id:input.reading_id,date:new Date().toISOString(),question:input.question,disclosures:recent,oracle_last_response:full.slice(0,1500)}),{expirationTtl:TTL});
 }
@@ -35,7 +35,7 @@ const page=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="vie
 </style><main><h1>The querent's dossier</h1><p>Private notes for the recording/test invitation only. Guest invitations never load this profile. Use only information the querent has agreed to share with the oracle.</p>
 <label for="key">Separate admin password</label><input id="key" type="password" autocomplete="off"><button id="load">Unlock / reload</button>
 <fieldset id="form" disabled><label for="name">Name or alias</label><input id="name" maxlength="120"><label for="background">Background and circumstances</label><textarea id="background" maxlength="4000"></textarea><label for="themes">Recurring themes and concerns</label><textarea id="themes" maxlength="3000"></textarea><label for="prior">Notes from previous readings</label><textarea id="prior" maxlength="4000"></textarea>
-<label><input id="consent" type="checkbox"> The querent has agreed to use these notes in readings.</label><label><input id="remember" type="checkbox"> Also retain recent conversation context for the next reading (up to 30 days).</label><small>The oracle will acknowledge use of prior context, not present it as supernatural insight. Disabling memory clears the saved context; existing transcript logging is separate.</small><div><button id="save">Save dossier</button><button id="clear">Clear reading memory</button><button id="erase">Delete dossier and memory</button></div></fieldset><p id="status" role="status"></p></main>
+<label><input id="consent" type="checkbox"> The querent has agreed to use these notes in readings.</label><label><input id="remember" type="checkbox"> Also retain recent conversation context from the last completed ten-card reading (up to 30 days).</label><small>The oracle will acknowledge use of prior context, not present it as supernatural insight. Disabling memory clears the saved context; existing transcript logging is separate.</small><div><button id="save">Save dossier</button><button id="clear">Clear reading memory</button><button id="erase">Delete dossier and memory</button></div></fieldset><p id="status" role="status"></p></main>
 <script>
 const e=id=>document.getElementById(id), fields=["name","background","themes","prior"],status=t=>e("status").textContent=t;
 async function api(action,profile){const r=await fetch("/admin/profile",{method:"POST",headers:{"Content-Type":"application/json","X-Oracle-Admin":e("key").value},body:JSON.stringify({action,profile}),cache:"no-store"});const v=await r.json();if(!r.ok)throw Error(v.error||"Request failed");return v;}
