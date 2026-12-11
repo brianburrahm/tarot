@@ -16,11 +16,13 @@ async function body(request){
   finally{await r.cancel().catch(()=>{});r.releaseLock()}
 }
 
-const voiceReady=env=>Boolean(env.ELEVENLABS_API_KEY&&/^[A-Za-z0-9_-]{1,80}$/.test(env.ELEVENLABS_VOICE_ID||""));
+// Accept the existing dashboard secret as well as the conventional name.
+const elevenLabsKey=env=>env.ELEVENLABS_API_KEY||env["Eleven-Labs-Key"];
+const voiceReady=env=>Boolean(elevenLabsKey(env)&&/^[A-Za-z0-9_-]{1,80}$/.test(env.ELEVENLABS_VOICE_ID||""));
 const voiceText=text=>text.replace(/[*_#]/g,"").trim();
 const voiceEncoder=new TextEncoder();
 async function voiceKey(env){
-  return crypto.subtle.importKey("raw",voiceEncoder.encode(env.ELEVENLABS_API_KEY),{name:"HMAC",hash:"SHA-256"},false,["sign","verify"]);
+  return crypto.subtle.importKey("raw",voiceEncoder.encode(elevenLabsKey(env)),{name:"HMAC",hash:"SHA-256"},false,["sign","verify"]);
 }
 function voiceData(text,expires,invite){return voiceEncoder.encode(JSON.stringify(["oracle-voice-v1",invite,expires,text]));}
 async function issueVoiceGrant(env,text,invite){
@@ -30,7 +32,7 @@ async function issueVoiceGrant(env,text,invite){
   return {expires,signature:Array.from(sig,b=>b.toString(16).padStart(2,"0")).join("")};
 }
 async function speech(request,env,invite,headers,reply){
-  if(!voiceReady(env))return reply(503,"Voice not configured. Check ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID.");
+  if(!voiceReady(env))return reply(503,"Voice not configured. Check Eleven-Labs-Key (or ELEVENLABS_API_KEY) and ELEVENLABS_VOICE_ID.");
   let text,expires,signature;
   try{({text,expires,signature}=await body(request));}catch{return reply(400,"Invalid voice request.");}
   const now=Math.floor(Date.now()/1000);
@@ -42,7 +44,7 @@ async function speech(request,env,invite,headers,reply){
   request.signal.addEventListener("abort",()=>abort.abort(),{once:true});
   try{
     const url="https://api.elevenlabs.io/v1/text-to-speech/"+encodeURIComponent(env.ELEVENLABS_VOICE_ID)+"?output_format=mp3_44100_128";
-    const upstream=await fetch(url,{method:"POST",headers:{"xi-api-key":env.ELEVENLABS_API_KEY,"Content-Type":"application/json","Accept":"audio/mpeg"},body:JSON.stringify({text:voiceText(text),model_id:"eleven_flash_v2_5",voice_settings:{stability:0.42,similarity_boost:0.78,speed:0.94}}),signal:abort.signal});
+    const upstream=await fetch(url,{method:"POST",headers:{"xi-api-key":elevenLabsKey(env),"Content-Type":"application/json","Accept":"audio/mpeg"},body:JSON.stringify({text:voiceText(text),model_id:"eleven_flash_v2_5",voice_settings:{stability:0.42,similarity_boost:0.78,speed:0.94}}),signal:abort.signal});
     if(!upstream.ok){
       console.error("ElevenLabs request failed",upstream.status);
       return reply(502,upstream.status===401||upstream.status===403?"ElevenLabs refused the key or voice. Check Text to Speech access and add the voice to My Voices.":upstream.status===429?"ElevenLabs quota or rate limit reached.":"ElevenLabs voice generation failed (HTTP "+upstream.status+").");
