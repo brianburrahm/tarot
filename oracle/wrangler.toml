@@ -1,6 +1,11 @@
-name = "enigmatic-tarot-oracle"
+name = "tarot"
 main = "worker.js"
 compatibility_date = "2026-12-10"
+
+[vars]
+LLM_PROVIDER = "anthropic"
+LLM_MODEL = "claude-sonnet-5-5"
+MAX_OUTPUT_TOKENS = "1000"
 
 [[ratelimits]]
 name = "ORACLE_LIMIT"
