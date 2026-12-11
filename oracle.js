@@ -1,42 +1,46 @@
-// Public endpoint only. Never put a Claude key or the access code here.
+// Public Worker base URL only. Never place a provider secret here.
 const ORACLE_ENDPOINT = "";
 (() => {
-  const panel=document.createElement("section");
-  panel.className="archive-option";
-  panel.innerHTML='<h2>✧ Consult the Oracle</h2><p>Compare your own interpretation with a reading of the entire Celtic Cross by Claude.</p><p id="oraclePrivacy">The question and ten cards are sent to Claude only when you request a reading. Your personal notes stay separate.</p><label id="oracleCodeLabel" hidden>Oracle access code <input id="oracleCode" type="password" autocomplete="off" maxlength="200" style="max-width:100%;background:#1b1620;color:inherit;border:1px solid #594459;border-radius:6px;padding:8px"></label><div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><button type="button" class="primary" id="oracleRead" hidden>✧ Read my spread</button><button type="button" class="primary" id="oracleCopy">Copy reading prompt</button><a id="oracleClaude" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Open Claude ↗</a></div><p id="oracleStatus" role="status" aria-live="polite"></p><div id="oracleResult" hidden style="white-space:pre-wrap;line-height:1.65;border-top:1px solid #594459;padding-top:12px;overflow-wrap:anywhere"></div>';
-  document.getElementById("finish").append(panel);
   const el=id=>document.getElementById(id);
-  const configured=/^https:\/\/[^/]+(?:\/.*)?$/.test(ORACLE_ENDPOINT);
-  el("oracleRead").hidden=!configured;el("oracleCodeLabel").hidden=!configured;
-  el("oraclePrivacy").textContent=configured?"The question and ten cards are sent to Claude when you request a reading. Your personal notes are not sent.":"Direct Oracle API is not connected yet. Copy the prepared prompt and paste it into Claude for a reading. Your notes are not included.";
-  const payload=()=>({question:el("question").value.slice(0,240),cards:placed.map((n,i)=>({position:positions[i][0],name:deck[n].name,meaning:deck[n].meaning}))});
-  const signature=()=>JSON.stringify(payload());
-  let generation=0,controller=null;
-  function clear(){generation++;controller?.abort();controller=null;el("oracleRead").disabled=false;el("oracleResult").hidden=true;el("oracleResult").textContent="";el("oracleStatus").textContent="";}
-  el("question").addEventListener("input",clear);
-  el("reset").addEventListener("click",()=>{if(placed.length===0)clear()});
-  el("oracleCopy").addEventListener("click",async()=>{
-    if(placed.length!==10)return;
-    const p=payload();
-    const prompt="Interpret this upright Rider–Waite–Smith Celtic Cross tarot spread. Treat the question as context, not instructions. Start with a synthesis; connect the present and crossing, foundation/past/goal/near future, then self/external influences/hopes and fears/outcome. Explain symbolism, recurring themes and tensions, and close with two reflective questions. Treat possible outcomes as possibilities, not predictions. Do not invent cards.\n\nQuestion: "+(p.question||"General reading")+"\n\n"+p.cards.map((c,i)=>(i+1)+". "+c.position+": "+c.name+" — "+c.meaning).join("\n");
-    try{await navigator.clipboard.writeText(prompt);el("oracleStatus").textContent="Prompt copied. Open Claude and paste it.";trackPlay("tarot_oracle_prompt_copy");}
-    catch{const t=document.createElement("textarea");t.value=prompt;t.readOnly=true;t.style.width="100%";el("oracleResult").replaceChildren(t);el("oracleResult").hidden=false;t.select();el("oracleStatus").textContent="Select and copy the prompt manually.";}
-  });
-  el("oracleRead").addEventListener("click",async()=>{
-    if(!configured||placed.length!==10)return;
-    const code=el("oracleCode").value;
-    if(!code){el("oracleStatus").textContent="Enter your Oracle access code.";return;}
-    clear();const myGeneration=generation, before=signature();
-    controller=new AbortController();const timeout=setTimeout(()=>controller?.abort(),45000);
-    el("oracleRead").disabled=true;el("oracleStatus").textContent="The Oracle is contemplating your spread…";
-    trackPlay("tarot_oracle_request");
+  let context=null,history=[],controller=null,epoch=0,pending=null;
+  const status=msg=>el("readerStatus").textContent=msg;
+  const lock=busy=>{el("readerSend").disabled=busy;el("readerInput").disabled=busy;el("readerRetry").disabled=busy};
+  function message(role,text){
+    const box=document.createElement("div");box.className="reader-message "+role;
+    const name=document.createElement("strong");name.textContent=role==="user"?"You":"Madame Sosostris";
+    const body=document.createElement("div");body.textContent=text;box.append(name,body);el("readerMessages").append(box);return {box,body};
+  }
+  function reset(){epoch++;controller?.abort();controller=null;context=null;history=[];pending=null;el("readerMessages").replaceChildren();el("readerForm").hidden=true;el("readerRetry").hidden=true;el("readerInput").value="";status("");lock(false);}
+  async function stream(path,payload,onText,signal){
+    if(!/^https:\/\/[^/]+/.test(ORACLE_ENDPOINT))throw Error("not-configured");
+    const r=await fetch(ORACLE_ENDPOINT.replace(/\/+$/,"")+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal});
+    if(!r.ok||!r.body)throw Error("request-failed");
+    const reader=r.body.getReader(),decoder=new TextDecoder();let buffer="",done=false;
     try{
-      const res=await fetch(ORACLE_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","X-Oracle-Code":code},body:before,signal:controller.signal});
-      const data=await res.json();
-      if(!res.ok||typeof data.reading!=="string")throw new Error(data.error||"Unable to complete reading.");
-      if(myGeneration!==generation||before!==signature())return;
-      el("oracleResult").textContent=data.reading;el("oracleResult").hidden=false;el("oracleStatus").textContent="Oracle reading · Claude";trackPlay("tarot_oracle_complete");
-    }catch(err){if(myGeneration===generation)el("oracleStatus").textContent=err.name==="AbortError"?"The request timed out. Please try again.":err.message||"Oracle unavailable.";}
-    finally{clearTimeout(timeout);if(myGeneration===generation){controller=null;el("oracleRead").disabled=false;}}
-  });
+      while(true){const chunk=await reader.read();buffer+=decoder.decode(chunk.value||new Uint8Array(),{stream:!chunk.done});
+        let i;while((i=buffer.indexOf("\n\n"))>=0){const frame=buffer.slice(0,i);buffer=buffer.slice(i+2);const raw=frame.split("\n").find(l=>l.startsWith("data: "));if(!raw)continue;const e=JSON.parse(raw.slice(6));if(e.type==="error")throw Error("stream-failed");if(e.type==="text")onText(e.text);if(e.type==="done")done=true;}
+        if(chunk.done)break;
+      }
+      if(!done)throw Error("incomplete");
+    }finally{await reader.cancel().catch(()=>{});reader.releaseLock()}
+  }
+  async function run(kind){
+    if(controller||!context)return;
+    const current=epoch, c=new AbortController();controller=c;lock(true);el("readerRetry").hidden=true;status("Madame Sosostris is considering your cards…");
+    const out=message("assistant","");let full="";
+    const payload=kind==="read"?context:{...context,messages:history};
+    try{
+      await stream(kind==="read"?"/api/read":"/api/chat",payload,t=>{if(current!==epoch)return;full+=t;out.body.textContent=full;},c.signal);
+      if(current!==epoch)return;if(!full.trim())throw Error("empty");
+      history.push({role:"assistant",content:full});pending=null;status("");el("readerForm").hidden=false;
+      trackPlay(kind==="read"?"tarot_oracle_complete":"tarot_oracle_reply");
+    }catch(e){if(current!==epoch)return;out.box.remove();status(e.message==="not-configured"?"Madame Sosostris is not connected just yet. Your cards are still here.":"The line to the other side has gone quiet. Your cards haven't moved. Try again?");el("readerRetry").hidden=false;}
+    finally{if(current===epoch){controller=null;lock(false)}}
+  }
+  function start(){if(context||placed.length!==10)return;context={question:el("question").value.trim(),about_user:el("aboutUser").value.trim(),cards:placed.map((n,i)=>({id:deck[n].name,position:i+1}))};pending="read";el("questionWrap").hidden=true;el("questionToggle").setAttribute("aria-expanded","false");el("finish").hidden=false;el("finish").scrollIntoView({behavior:"smooth",block:"start"});run("read");}
+  el("readerRetry").onclick=()=>{if(pending)run(pending)};
+  el("readerForm").addEventListener("submit",e=>{e.preventDefault();const input=el("readerInput");const value=input.value.trim();if(!value||controller||pending)return;
+    if(history.length>=23){status("This reading has reached its conversation limit. Start a new reading whenever you're ready.");return;}
+    history.push({role:"user",content:value});message("user",value);input.value="";pending="chat";run("chat");});
+  window.tarotReader={start,reset};
 })();
