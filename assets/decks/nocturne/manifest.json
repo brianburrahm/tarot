@@ -1,0 +1,554 @@
+{
+  "id": "rws-nocturne",
+  "title": "RWS Nocturne",
+  "artwork": "Pamela Colman Smith, Rider–Waite–Smith (1909), public-domain scans via Wikimedia Commons and sixseeds/tarot-api mirror",
+  "treatment": "Deterministic non-generative color grading and decorative framing",
+  "cards": [
+    {
+      "name": "The Fool",
+      "group": "Major Arcana",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/9/90/RWS_Tarot_00_Fool.jpg",
+      "path": "assets/decks/nocturne/major/RWS_Tarot_00_Fool.webp",
+      "bytes": 145634
+    },
+    {
+      "name": "The Magician",
+      "group": "Major Arcana",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/d/de/RWS_Tarot_01_Magician.jpg",
+      "path": "assets/decks/nocturne/major/RWS_Tarot_01_Magician.webp",
+      "bytes": 142440
+    },
+    {
+      "name": "The High Priestess",
+      "group": "Major Arcana",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/8/88/RWS_Tarot_02_High_Priestess.jpg",
+      "path": "assets/decks/nocturne/major/RWS_Tarot_02_High_Priestess.webp",
+      "bytes": 160010
+    },
+    {
+      "name": "The Empress",
+      "group": "Major Arcana",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/d/d2/RWS_Tarot_03_Empress.jpg",
+      "path": "assets/decks/nocturne/major/RWS_Tarot_03_Empress.webp",
+      "bytes": 183894
+    },
+    {
+      "name": "The Emperor",
+      "group": "Major Arcana",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/c/c3/RWS_Tarot_04_Emperor.jpg",
+      "path": "assets/decks/nocturne/major/RWS_Tarot_04_Emperor.webp",
+      "bytes": 175506
+    },
+    {
+      "name": "The Hierophant",
+      "group": "Major Arcana",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/8/8d/RWS_Tarot_05_Hierophant.jpg",
+      "path": "assets/decks/nocturne/major/RWS_Tarot_05_Hierophant.webp",
+      "bytes": 168378
+    },
+    {
+      "name": "The Lovers",
+      "group": "Major Arcana",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/d/db/RWS_Tarot_06_Lovers.jpg",
+      "path": "assets/decks/nocturne/major/RWS_Tarot_06_Lovers.webp",
+      "bytes": 194000
+    },
+    {
+      "name": "The Chariot",
+      "group": "Major Arcana",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/9/9b/RWS_Tarot_07_Chariot.jpg",
+      "path": "assets/decks/nocturne/major/RWS_Tarot_07_Chariot.webp",
+      "bytes": 162442
+    },
+    {
+      "name": "Strength",
+      "group": "Major Arcana",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/f/f5/RWS_Tarot_08_Strength.jpg",
+      "path": "assets/decks/nocturne/major/RWS_Tarot_08_Strength.webp",
+      "bytes": 144288
+    },
+    {
+      "name": "The Hermit",
+      "group": "Major Arcana",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/4/4d/RWS_Tarot_09_Hermit.jpg",
+      "path": "assets/decks/nocturne/major/RWS_Tarot_09_Hermit.webp",
+      "bytes": 137220
+    },
+    {
+      "name": "Wheel of Fortune",
+      "group": "Major Arcana",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/3/3c/RWS_Tarot_10_Wheel_of_Fortune.jpg",
+      "path": "assets/decks/nocturne/major/RWS_Tarot_10_Wheel_of_Fortune.webp",
+      "bytes": 165144
+    },
+    {
+      "name": "Justice",
+      "group": "Major Arcana",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/e/e0/RWS_Tarot_11_Justice.jpg",
+      "path": "assets/decks/nocturne/major/RWS_Tarot_11_Justice.webp",
+      "bytes": 165104
+    },
+    {
+      "name": "The Hanged Man",
+      "group": "Major Arcana",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/2/2b/RWS_Tarot_12_Hanged_Man.jpg",
+      "path": "assets/decks/nocturne/major/RWS_Tarot_12_Hanged_Man.webp",
+      "bytes": 169374
+    },
+    {
+      "name": "Death",
+      "group": "Major Arcana",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/d/d7/RWS_Tarot_13_Death.jpg",
+      "path": "assets/decks/nocturne/major/RWS_Tarot_13_Death.webp",
+      "bytes": 181832
+    },
+    {
+      "name": "Temperance",
+      "group": "Major Arcana",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/f/f8/RWS_Tarot_14_Temperance.jpg",
+      "path": "assets/decks/nocturne/major/RWS_Tarot_14_Temperance.webp",
+      "bytes": 188214
+    },
+    {
+      "name": "The Devil",
+      "group": "Major Arcana",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/5/55/RWS_Tarot_15_Devil.jpg",
+      "path": "assets/decks/nocturne/major/RWS_Tarot_15_Devil.webp",
+      "bytes": 142646
+    },
+    {
+      "name": "The Tower",
+      "group": "Major Arcana",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/5/53/RWS_Tarot_16_Tower.jpg",
+      "path": "assets/decks/nocturne/major/RWS_Tarot_16_Tower.webp",
+      "bytes": 133576
+    },
+    {
+      "name": "The Star",
+      "group": "Major Arcana",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/d/db/RWS_Tarot_17_Star.jpg",
+      "path": "assets/decks/nocturne/major/RWS_Tarot_17_Star.webp",
+      "bytes": 141414
+    },
+    {
+      "name": "The Moon",
+      "group": "Major Arcana",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/7/7f/RWS_Tarot_18_Moon.jpg",
+      "path": "assets/decks/nocturne/major/RWS_Tarot_18_Moon.webp",
+      "bytes": 141808
+    },
+    {
+      "name": "The Sun",
+      "group": "Major Arcana",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/1/17/RWS_Tarot_19_Sun.jpg",
+      "path": "assets/decks/nocturne/major/RWS_Tarot_19_Sun.webp",
+      "bytes": 182148
+    },
+    {
+      "name": "Judgement",
+      "group": "Major Arcana",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/d/dd/RWS_Tarot_20_Judgement.jpg",
+      "path": "assets/decks/nocturne/major/RWS_Tarot_20_Judgement.webp",
+      "bytes": 174064
+    },
+    {
+      "name": "The World",
+      "group": "Major Arcana",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/f/ff/RWS_Tarot_21_World.jpg",
+      "path": "assets/decks/nocturne/major/RWS_Tarot_21_World.webp",
+      "bytes": 169806
+    },
+    {
+      "name": "Ace of Wands",
+      "group": "Wands",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/1/11/Wands01.jpg",
+      "path": "assets/decks/nocturne/wands/Wands01.webp",
+      "bytes": 161880
+    },
+    {
+      "name": "Two of Wands",
+      "group": "Wands",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Wands02.jpg",
+      "path": "assets/decks/nocturne/wands/Wands02.webp",
+      "bytes": 155740
+    },
+    {
+      "name": "Three of Wands",
+      "group": "Wands",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Wands03.jpg",
+      "path": "assets/decks/nocturne/wands/Wands03.webp",
+      "bytes": 174650
+    },
+    {
+      "name": "Four of Wands",
+      "group": "Wands",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Wands04.jpg",
+      "path": "assets/decks/nocturne/wands/Wands04.webp",
+      "bytes": 143776
+    },
+    {
+      "name": "Five of Wands",
+      "group": "Wands",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Wands05.jpg",
+      "path": "assets/decks/nocturne/wands/Wands05.webp",
+      "bytes": 132908
+    },
+    {
+      "name": "Six of Wands",
+      "group": "Wands",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Wands06.jpg",
+      "path": "assets/decks/nocturne/wands/Wands06.webp",
+      "bytes": 154334
+    },
+    {
+      "name": "Seven of Wands",
+      "group": "Wands",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Wands07.jpg",
+      "path": "assets/decks/nocturne/wands/Wands07.webp",
+      "bytes": 104888
+    },
+    {
+      "name": "Eight of Wands",
+      "group": "Wands",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Wands08.jpg",
+      "path": "assets/decks/nocturne/wands/Wands08.webp",
+      "bytes": 100270
+    },
+    {
+      "name": "Nine of Wands",
+      "group": "Wands",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Wands09.jpg",
+      "path": "assets/decks/nocturne/wands/Tarot_Nine_of_Wands.webp",
+      "bytes": 147686
+    },
+    {
+      "name": "Ten of Wands",
+      "group": "Wands",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Wands10.jpg",
+      "path": "assets/decks/nocturne/wands/Wands10.webp",
+      "bytes": 129858
+    },
+    {
+      "name": "Page of Wands",
+      "group": "Wands",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Wands11.jpg",
+      "path": "assets/decks/nocturne/wands/Wands11.webp",
+      "bytes": 204946
+    },
+    {
+      "name": "Knight of Wands",
+      "group": "Wands",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/1/16/Wands12.jpg",
+      "path": "assets/decks/nocturne/wands/Wands12.webp",
+      "bytes": 198330
+    },
+    {
+      "name": "Queen of Wands",
+      "group": "Wands",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Wands13.jpg",
+      "path": "assets/decks/nocturne/wands/Wands13.webp",
+      "bytes": 200192
+    },
+    {
+      "name": "King of Wands",
+      "group": "Wands",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Wands14.jpg",
+      "path": "assets/decks/nocturne/wands/Wands14.webp",
+      "bytes": 190454
+    },
+    {
+      "name": "Ace of Cups",
+      "group": "Cups",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/3/36/Cups01.jpg",
+      "path": "assets/decks/nocturne/cups/Cups01.webp",
+      "bytes": 172788
+    },
+    {
+      "name": "Two of Cups",
+      "group": "Cups",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Cups02.jpg",
+      "path": "assets/decks/nocturne/cups/Cups02.webp",
+      "bytes": 173332
+    },
+    {
+      "name": "Three of Cups",
+      "group": "Cups",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Cups03.jpg",
+      "path": "assets/decks/nocturne/cups/Cups03.webp",
+      "bytes": 152006
+    },
+    {
+      "name": "Four of Cups",
+      "group": "Cups",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/3/35/Cups04.jpg",
+      "path": "assets/decks/nocturne/cups/Cups04.webp",
+      "bytes": 119928
+    },
+    {
+      "name": "Five of Cups",
+      "group": "Cups",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Cups05.jpg",
+      "path": "assets/decks/nocturne/cups/Cups05.webp",
+      "bytes": 108438
+    },
+    {
+      "name": "Six of Cups",
+      "group": "Cups",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/1/17/Cups06.jpg",
+      "path": "assets/decks/nocturne/cups/Cups06.webp",
+      "bytes": 196608
+    },
+    {
+      "name": "Seven of Cups",
+      "group": "Cups",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Cups07.jpg",
+      "path": "assets/decks/nocturne/cups/Cups07.webp",
+      "bytes": 133202
+    },
+    {
+      "name": "Eight of Cups",
+      "group": "Cups",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/6/60/Cups08.jpg",
+      "path": "assets/decks/nocturne/cups/Cups08.webp",
+      "bytes": 136812
+    },
+    {
+      "name": "Nine of Cups",
+      "group": "Cups",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/2/24/Cups09.jpg",
+      "path": "assets/decks/nocturne/cups/Cups09.webp",
+      "bytes": 152992
+    },
+    {
+      "name": "Ten of Cups",
+      "group": "Cups",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/8/84/Cups10.jpg",
+      "path": "assets/decks/nocturne/cups/Cups10.webp",
+      "bytes": 179618
+    },
+    {
+      "name": "Page of Cups",
+      "group": "Cups",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Cups11.jpg",
+      "path": "assets/decks/nocturne/cups/Cups11.webp",
+      "bytes": 173308
+    },
+    {
+      "name": "Knight of Cups",
+      "group": "Cups",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Cups12.jpg",
+      "path": "assets/decks/nocturne/cups/Cups12.webp",
+      "bytes": 178830
+    },
+    {
+      "name": "Queen of Cups",
+      "group": "Cups",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/6/62/Cups13.jpg",
+      "path": "assets/decks/nocturne/cups/Cups13.webp",
+      "bytes": 157374
+    },
+    {
+      "name": "King of Cups",
+      "group": "Cups",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/0/04/Cups14.jpg",
+      "path": "assets/decks/nocturne/cups/Cups14.webp",
+      "bytes": 175548
+    },
+    {
+      "name": "Ace of Swords",
+      "group": "Swords",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Swords01.jpg",
+      "path": "assets/decks/nocturne/swords/Swords01.webp",
+      "bytes": 160084
+    },
+    {
+      "name": "Two of Swords",
+      "group": "Swords",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Swords02.jpg",
+      "path": "assets/decks/nocturne/swords/Swords02.webp",
+      "bytes": 131270
+    },
+    {
+      "name": "Three of Swords",
+      "group": "Swords",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/0/02/Swords03.jpg",
+      "path": "assets/decks/nocturne/swords/Swords03.webp",
+      "bytes": 121896
+    },
+    {
+      "name": "Four of Swords",
+      "group": "Swords",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Swords04.jpg",
+      "path": "assets/decks/nocturne/swords/Swords04.webp",
+      "bytes": 157240
+    },
+    {
+      "name": "Five of Swords",
+      "group": "Swords",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/2/23/Swords05.jpg",
+      "path": "assets/decks/nocturne/swords/Swords05.webp",
+      "bytes": 159330
+    },
+    {
+      "name": "Six of Swords",
+      "group": "Swords",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/2/29/Swords06.jpg",
+      "path": "assets/decks/nocturne/swords/Swords06.webp",
+      "bytes": 186514
+    },
+    {
+      "name": "Seven of Swords",
+      "group": "Swords",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/3/34/Swords07.jpg",
+      "path": "assets/decks/nocturne/swords/Swords07.webp",
+      "bytes": 136892
+    },
+    {
+      "name": "Eight of Swords",
+      "group": "Swords",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Swords08.jpg",
+      "path": "assets/decks/nocturne/swords/Swords08.webp",
+      "bytes": 169210
+    },
+    {
+      "name": "Nine of Swords",
+      "group": "Swords",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Swords09.jpg",
+      "path": "assets/decks/nocturne/swords/Swords09.webp",
+      "bytes": 129786
+    },
+    {
+      "name": "Ten of Swords",
+      "group": "Swords",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Swords10.jpg",
+      "path": "assets/decks/nocturne/swords/Swords10.webp",
+      "bytes": 123132
+    },
+    {
+      "name": "Page of Swords",
+      "group": "Swords",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Swords11.jpg",
+      "path": "assets/decks/nocturne/swords/Swords11.webp",
+      "bytes": 140972
+    },
+    {
+      "name": "Knight of Swords",
+      "group": "Swords",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Swords12.jpg",
+      "path": "assets/decks/nocturne/swords/Swords12.webp",
+      "bytes": 143324
+    },
+    {
+      "name": "Queen of Swords",
+      "group": "Swords",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Swords13.jpg",
+      "path": "assets/decks/nocturne/swords/Swords13.webp",
+      "bytes": 131114
+    },
+    {
+      "name": "King of Swords",
+      "group": "Swords",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/3/33/Swords14.jpg",
+      "path": "assets/decks/nocturne/swords/Swords14.webp",
+      "bytes": 176590
+    },
+    {
+      "name": "Ace of Pentacles",
+      "group": "Pentacles",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Pents01.jpg",
+      "path": "assets/decks/nocturne/pentacles/Pents01.webp",
+      "bytes": 163184
+    },
+    {
+      "name": "Two of Pentacles",
+      "group": "Pentacles",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Pents02.jpg",
+      "path": "assets/decks/nocturne/pentacles/Pents02.webp",
+      "bytes": 211460
+    },
+    {
+      "name": "Three of Pentacles",
+      "group": "Pentacles",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/4/42/Pents03.jpg",
+      "path": "assets/decks/nocturne/pentacles/Pents03.webp",
+      "bytes": 170728
+    },
+    {
+      "name": "Four of Pentacles",
+      "group": "Pentacles",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/3/35/Pents04.jpg",
+      "path": "assets/decks/nocturne/pentacles/Pents04.webp",
+      "bytes": 149546
+    },
+    {
+      "name": "Five of Pentacles",
+      "group": "Pentacles",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/9/96/Pents05.jpg",
+      "path": "assets/decks/nocturne/pentacles/Pents05.webp",
+      "bytes": 178696
+    },
+    {
+      "name": "Six of Pentacles",
+      "group": "Pentacles",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Pents06.jpg",
+      "path": "assets/decks/nocturne/pentacles/Pents06.webp",
+      "bytes": 156986
+    },
+    {
+      "name": "Seven of Pentacles",
+      "group": "Pentacles",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Pents07.jpg",
+      "path": "assets/decks/nocturne/pentacles/Pents07.webp",
+      "bytes": 180644
+    },
+    {
+      "name": "Eight of Pentacles",
+      "group": "Pentacles",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/4/49/Pents08.jpg",
+      "path": "assets/decks/nocturne/pentacles/Pents08.webp",
+      "bytes": 164238
+    },
+    {
+      "name": "Nine of Pentacles",
+      "group": "Pentacles",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Pents09.jpg",
+      "path": "assets/decks/nocturne/pentacles/Pents09.webp",
+      "bytes": 158554
+    },
+    {
+      "name": "Ten of Pentacles",
+      "group": "Pentacles",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/4/42/Pents10.jpg",
+      "path": "assets/decks/nocturne/pentacles/Pents10.webp",
+      "bytes": 181604
+    },
+    {
+      "name": "Page of Pentacles",
+      "group": "Pentacles",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Pents11.jpg",
+      "path": "assets/decks/nocturne/pentacles/Pents11.webp",
+      "bytes": 136966
+    },
+    {
+      "name": "Knight of Pentacles",
+      "group": "Pentacles",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Pents12.jpg",
+      "path": "assets/decks/nocturne/pentacles/Pents12.webp",
+      "bytes": 117348
+    },
+    {
+      "name": "Queen of Pentacles",
+      "group": "Pentacles",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/8/88/Pents13.jpg",
+      "path": "assets/decks/nocturne/pentacles/Pents13.webp",
+      "bytes": 184896
+    },
+    {
+      "name": "King of Pentacles",
+      "group": "Pentacles",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Pents14.jpg",
+      "path": "assets/decks/nocturne/pentacles/Pents14.webp",
+      "bytes": 153900
+    }
+  ]
+}

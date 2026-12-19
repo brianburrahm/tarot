@@ -90,7 +90,7 @@ const ORACLE_ENDPOINT = "https://tarot.brian-burrahm.workers.dev";
     for(const previous of el("readerMessages").querySelectorAll(".reader-chapter")){previous.open=false;previous.classList.remove("current");}
     const i=cards.length-1,group=document.createElement("details");group.className="reader-chapter current";group.dataset.position=String(i+1);group.open=true;
     const heading=document.createElement("summary");heading.className="reader-position";
-    const art=document.createElement("img");art.className="reader-card-thumb";art.src=deck[placed[i]].image;art.alt="";art.loading="lazy";art.addEventListener("error",()=>art.hidden=true,{once:true});
+    const art=document.createElement("img");art.className="reader-card-thumb";art.alt="";art.loading="lazy";if(window.TarotDeckArt){window.TarotDeckArt.bind(art,deck[placed[i]])}else{art.src=deck[placed[i]].image;art.addEventListener("error",()=>art.hidden=true,{once:true});}
     const labels=document.createElement("span");labels.className="reader-position-labels";
     const title=document.createElement("span");title.className="reader-position-number";title.textContent="Card "+(i+1)+" of 10 · "+positions[i][0];
     const card=document.createElement("span");card.className="reader-card-title";card.textContent=cards[i].id;
