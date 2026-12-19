@@ -5,6 +5,27 @@ import {admin,profileContext,rememberReading} from "./profile.js";
 const ORIGIN="https://brianburrahm.github.io";
 const allowed=new Set(CARD_NAMES);
 const valid=(v,n)=>typeof v==="string"&&v.length<=n;
+const readingIdValid=id=>typeof id==="string"&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(id);
+const TRANSCRIPT_TTL=2592000;
+async function saveTranscript(env,input,messages,full){
+  // The client sends the complete history on every turn. Replace the same key
+  // with the newest full snapshot; do not append another timestamped KV entry.
+  const transcript=[...messages.slice(1),{role:"assistant",content:full}];
+  const entry=JSON.stringify({
+    schema_version:2,reading_id:input.reading_id,timestamp:new Date().toISOString(),
+    status:input.cards.length===10?"complete":"in_progress",revision:transcript.length,
+    question:input.question,about_user:input.about_user,
+    cards:input.cards.map(c=>({...c,meaning:POSITIONS[c.position-1]})),messages:transcript
+  });
+  const key="reading:"+input.reading_id;
+  try{await env.ORACLE_TRANSCRIPTS.put(key,entry,{expirationTtl:TRANSCRIPT_TTL});}
+  catch{
+    // Workers KV permits only one write per second to a given key. A short retry
+    // also tolerates transient storage errors without creating duplicate records.
+    await new Promise(resolve=>setTimeout(resolve,1100));
+    await env.ORACLE_TRANSCRIPTS.put(key,entry,{expirationTtl:TRANSCRIPT_TTL});
+  }
+}
 function context(input){
   if(!input||!valid(input.question,240)||!valid(input.about_user,4000)||!Array.isArray(input.cards)||input.cards.length<1||input.cards.length>10||!input.cards.every((c,i)=>c&&allowed.has(c.id)&&c.position===i+1)||new Set(input.cards.map(c=>c.id)).size!==input.cards.length)throw Error("invalid spread");
   return {role:"user",content:"Question: "+JSON.stringify(input.question||"General reading")+"\nAbout the querent: "+JSON.stringify(input.about_user)+"\nCurrently revealed spread:\n"+input.cards.map((c,i)=>"Position "+(i+1)+" ("+POSITIONS[i]+"): "+c.id).join("\n")};
@@ -85,7 +106,7 @@ export default {async fetch(request,env){
   if(path==="/api/speech")return speech(request,env,supplied,headers,reply);
   if(!(await env.ORACLE_LIMIT.limit({key:request.headers.get("CF-Connecting-IP")||"unknown"})).success)return reply(429,"Try again shortly.");
   let messages,inputMode,input;
-  try{input=await body(request);inputMode=input.mode==="reveal"?"reveal":"reply";messages=[context(input)];
+  try{input=await body(request);if(recording&&!readingIdValid(input?.reading_id))throw Error("invalid reading ID");inputMode=input.mode==="reveal"?"reveal":"reply";messages=[context(input)];
     if(path==="/api/chat"){
       const history=input.messages;
       if(!Array.isArray(history)||history.length<2||history.length>64||history.length%2!==0||!history.every((m,i)=>m&&m.role===(i%2===0?"assistant":"user")&&valid(m.content,m.role==="user"?2000:16000)&&m.content.trim())||history.reduce((sum,m)=>sum+m.content.length,0)>56000)throw Error("invalid history");
@@ -102,9 +123,7 @@ export default {async fetch(request,env){
     const send=value=>{if(!canceled)controller.enqueue(encoder.encode("data: "+JSON.stringify(value)+"\n\n"));};
     const timer=setTimeout(()=>abort.abort(),90000);
     try{let any=false,full="";for await(const text of stream(SYSTEM+profileRules+privateContext+"\nCurrent turn: "+(inputMode==="reveal"?"A newly revealed card.": "Respond to the querent.") ,messages,env,abort.signal)){full+=text;any=any||Boolean(text.trim());send({type:"text",text});}if(!any)throw Error("empty");if(!canceled&&recording&&env.ORACLE_TRANSCRIPTS){
-      const id=typeof input.reading_id==="string"&&/^[a-f0-9-]{36}$/.test(input.reading_id)?input.reading_id:crypto.randomUUID();
-      const timestamp=new Date().toISOString();
-      try{await env.ORACLE_TRANSCRIPTS.put("reading:"+id+":"+timestamp+":"+crypto.randomUUID(),JSON.stringify({reading_id:id,timestamp,question:input.question,about_user:input.about_user,cards:input.cards.map(c=>({...c,meaning:POSITIONS[c.position-1]})),messages:[...messages.slice(1),{role:"assistant",content:full}]}),{expirationTtl:2592000});}
+      try{await saveTranscript(env,input,messages,full);}
       catch{console.error("Private transcript write failed");send({type:"recording_warning"});}
     }else if(recording&&!env.ORACLE_TRANSCRIPTS){send({type:"recording_warning"});}
     if(!canceled&&recording&&env.ORACLE_TRANSCRIPTS){try{await rememberReading(env,input,messages,full);}catch{console.error("Private reading memory write failed");send({type:"recording_warning"});}}
