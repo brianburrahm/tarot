@@ -1,0 +1,757 @@
+{
+  "schema_version": 1,
+  "tradition": "Upright Rider–Waite–Smith (Pamela Colman Smith artwork; Arthur Edward Waite), with Golden Dawn historical correspondences as a separate interpretive layer.",
+  "sources": {
+    "base": "Existing deck.json in this repository (symbolism, Waite material, Golden Dawn titles and attributions).",
+    "waite": {
+      "title": "The Pictorial Key to the Tarot",
+      "author": "Arthur Edward Waite",
+      "url": "https://sacred-texts.com/tarot/pkt/index.htm",
+      "note": "Upright meanings and symbolic accounts are paraphrased, not a verbatim transcript. Historical predictions are not facts about the querent."
+    },
+    "golden_dawn": {
+      "title": "Book T: The Tarot",
+      "url": "https://benebellwen.com/wp-content/uploads/2013/02/mathers-and-felkin-golden-dawn-book-t-the-tarot-1888.pdf",
+      "note": "Titles, decan and major-arcana correspondences follow the existing deck's Golden Dawn convention. Court titles and elemental ranks are mapped to RWS names; alternate traditions map them differently."
+    },
+    "reading_lenses": "Original editorial artwork observations and interpretive tensions; they are prompts for symbolic conversation, not traditional doctrine or predictions."
+  },
+  "cards": {
+    "The Fool": {
+      "artwork": "White rose, small travelling bundle, dog beside the cliff; the figure looks outward and upward rather than down.",
+      "waite_upright": "Waite's symbolic discussion presents a spirit seeking experience; his divinatory list also includes folly, excess and confusion.",
+      "interpretive_tension": "A beginning can be liberating without being prudent. Distinguish openness from overlooking what is beneath one's feet.",
+      "golden_dawn": {
+        "title": "The Spirit of Aether",
+        "attribution": "Air",
+        "hebrew_letter": "Aleph א"
+      }
+    },
+    "The Magician": {
+      "artwork": "One hand raises the wand while the other points down; the four suit emblems lie on a table; roses, lilies and a hovering infinity sign.",
+      "waite_upright": "Skill, diplomacy, will and self-confidence coexist with subtlety, snares and adversity in Waite's list.",
+      "interpretive_tension": "Power to make something happen is not proof that it ought to happen. Is skill serving a purpose or merely staging an impression?",
+      "golden_dawn": {
+        "title": "The Magus of Power",
+        "attribution": "Mercury",
+        "hebrew_letter": "Beth ב"
+      }
+    },
+    "The High Priestess": {
+      "artwork": "The black and white pillars are marked B and J; a partly concealed scroll lies in her lap; a crescent rests at her feet beneath a pomegranate veil.",
+      "waite_upright": "Secrets, silence, mystery, wisdom, tenacity and what is not yet disclosed.",
+      "interpretive_tension": "Knowing more than one says differs from imagining more than one knows. Silence might guard knowledge or postpone confrontation.",
+      "golden_dawn": {
+        "title": "The Priestess of the Silver Star",
+        "attribution": "Moon",
+        "hebrew_letter": "Gimel ג"
+      }
+    },
+    "The Empress": {
+      "artwork": "A crown of stars, wheat at her feet, a heart-shaped shield bearing Venus and abundant woodland.",
+      "waite_upright": "Fruitfulness, initiative, action and longevity, but also doubt, ignorance or what remains concealed.",
+      "interpretive_tension": "Care can produce abundance or consume the caregiver. Growth is not identical to endless giving.",
+      "golden_dawn": {
+        "title": "The Daughter of the Mighty Ones",
+        "attribution": "Venus",
+        "hebrew_letter": "Daleth ד"
+      }
+    },
+    "The Emperor": {
+      "artwork": "Ram heads on a stone throne, visible armor beneath red robes, an orb and ankh-like sceptre, barren mountains.",
+      "waite_upright": "Stability, authority, reason, protection and power; aid can accompany conviction and will.",
+      "interpretive_tension": "What structure actually protects life, and when does protection become control?",
+      "golden_dawn": {
+        "title": "Sun of the Morning, Chief among the Mighty",
+        "attribution": "Aries",
+        "hebrew_letter": "Heh ה"
+      }
+    },
+    "The Hierophant": {
+      "artwork": "Two kneeling figures, crossed keys, triple crown and raised blessing; the figures face a seated authority.",
+      "waite_upright": "Marriage and alliance alongside obligation, servitude or captivity; mercy, inspiration and counsel are alternate readings.",
+      "interpretive_tension": "A shared institution can transmit wisdom or make belonging conditional. Who holds the keys?",
+      "golden_dawn": {
+        "title": "The Magus of the Eternal",
+        "attribution": "Taurus",
+        "hebrew_letter": "Vau ו"
+      }
+    },
+    "The Lovers": {
+      "artwork": "An angel watches the naked pair; one tree bears fruit and a serpent, the other flames; a mountain separates the figures.",
+      "waite_upright": "Attraction, love, beauty and trials surmounted.",
+      "interpretive_tension": "The image admits connection and vulnerability without guaranteeing identical desires. Choosing a bond can entail choosing its responsibilities.",
+      "golden_dawn": {
+        "title": "The Children of the Voice; the Oracles of the Mighty Gods",
+        "attribution": "Gemini",
+        "hebrew_letter": "Zayin ז"
+      }
+    },
+    "The Chariot": {
+      "artwork": "Black and white sphinxes rest before the vehicle; a starry canopy, square breast emblem and crescent shoulder ornaments frame the driver; no reins are visible.",
+      "waite_upright": "Aid and triumph, but also presumption, struggle and trouble. Waite's symbolic account distinguishes outward conquest from inward freedom.",
+      "interpretive_tension": "Winning control of circumstances is different from mastering oneself. The apparent victory may not yet have produced movement.",
+      "golden_dawn": {
+        "title": "The Child of the Powers of the Waters; the Lord of the Triumph of Light",
+        "attribution": "Cancer",
+        "hebrew_letter": "Cheth ח"
+      }
+    },
+    "Strength": {
+      "artwork": "A flower-garlanded figure gently holds a lion's jaws; an infinity sign hovers overhead; a distant mountain.",
+      "waite_upright": "Power, courage, energy, magnanimity and achievement.",
+      "interpretive_tension": "Force need not appear as aggression; patience can be powerful. Ask whether restraint is chosen or merely imposed.",
+      "golden_dawn": {
+        "title": "The Daughter of the Flaming Sword",
+        "attribution": "Leo",
+        "hebrew_letter": "Teth ט"
+      }
+    },
+    "The Hermit": {
+      "artwork": "An elderly figure stands apart on a height, with staff and lantern containing a six-pointed star.",
+      "waite_upright": "Prudence and caution coexist with darker associations of concealment and deception.",
+      "interpretive_tension": "Solitude may illuminate something or shelter avoidance. Is the light for finding one's way or for keeping others away?",
+      "golden_dawn": {
+        "title": "The Magus of the Voice of Power; the Prophet of the Eternal",
+        "attribution": "Virgo",
+        "hebrew_letter": "Yodh י"
+      }
+    },
+    "Wheel of Fortune": {
+      "artwork": "A rim of letters and symbols, a sword-bearing sphinx above, descending and ascending figures, four winged readers in the corners.",
+      "waite_upright": "Fortune, destiny, success and changing circumstances.",
+      "interpretive_tension": "A change of conditions is not the same as personal merit or failure. What can be adjusted when circumstances are not controllable?",
+      "golden_dawn": {
+        "title": "The Lord of the Forces of Life",
+        "attribution": "Jupiter",
+        "hebrew_letter": "Kaph כ"
+      }
+    },
+    "Justice": {
+      "artwork": "Scales in one hand, upright sword in the other, a frontal seated figure between pillars.",
+      "waite_upright": "Equity, probity, rightness and decision; Waite also associates it with law and execution of judgment.",
+      "interpretive_tension": "Fairness balances evidence with consequences. Being right and being treated fairly are not always the same outcome.",
+      "golden_dawn": {
+        "title": "The Daughter of the Lords of Truth; the Ruler of the Balance",
+        "attribution": "Libra",
+        "hebrew_letter": "Lamed ל"
+      }
+    },
+    "The Hanged Man": {
+      "artwork": "One ankle suspended from a living T-shaped tree; the free leg crosses behind it; a halo encircles a calm face.",
+      "waite_upright": "Wisdom, discernment, trials, intuition and sacrifice.",
+      "interpretive_tension": "Suspension may disclose a different perspective, but not every sacrifice becomes meaningful. What does waiting cost?",
+      "golden_dawn": {
+        "title": "The Spirit of the Mighty Waters",
+        "attribution": "Water",
+        "hebrew_letter": "Mem מ"
+      }
+    },
+    "Death": {
+      "artwork": "An armored skeleton rides a white horse bearing a black banner with a white rose; figures react differently; light rises between towers.",
+      "waite_upright": "Endings, mortality and dissolution appear in Waite's historical meanings; in symbolic reading, endings allow transition.",
+      "interpretive_tension": "What is ending may be a role, an arrangement or an assumption, not a literal life. Change may demand grieving rather than instant optimism.",
+      "golden_dawn": {
+        "title": "The Child of the Great Transformers; the Lord of the Gates of Death",
+        "attribution": "Scorpio",
+        "hebrew_letter": "Nun נ"
+      }
+    },
+    "Temperance": {
+      "artwork": "An angel pours between two cups with one foot on water and one on land; a path leads toward distant light.",
+      "waite_upright": "Economy, moderation, management, accommodation and adjustment.",
+      "interpretive_tension": "Integration is an active experiment, not an instruction to compromise indefinitely. Which ingredients can actually coexist?",
+      "golden_dawn": {
+        "title": "The Daughter of the Reconcilers; the Bringer-Forth of Life",
+        "attribution": "Sagittarius",
+        "hebrew_letter": "Samekh ס"
+      }
+    },
+    "The Devil": {
+      "artwork": "An inverted pentagram, downward torch, altar and two loosely chained, tailed human figures; their faces remain human.",
+      "waite_upright": "Force, violent effort, necessity and material bondage; Waite's symbolic account depicts a mastery that is not permanent.",
+      "interpretive_tension": "A bond can offer pleasure or resources while exacting a cost. Loose chains suggest a question about agency, not proof that escape is easy or blameworthy.",
+      "golden_dawn": {
+        "title": "The Lord of the Gates of Matter; the Child of the Forces of Time",
+        "attribution": "Capricorn",
+        "hebrew_letter": "Ayin ע"
+      }
+    },
+    "The Tower": {
+      "artwork": "Lightning strikes a crowned tower; figures fall as sparks scatter; the crown is dislodged.",
+      "waite_upright": "Unexpected upheaval, disgrace, distress and ruin.",
+      "interpretive_tension": "A destroyed structure can expose what it formerly concealed. Do not treat every disruption as either punishment or liberation.",
+      "golden_dawn": {
+        "title": "The Lord of the Hosts of the Mighty",
+        "attribution": "Mars",
+        "hebrew_letter": "Peh פ"
+      }
+    },
+    "The Star": {
+      "artwork": "A naked figure pours water onto land and into a pool; one large eight-pointed star and seven smaller stars shine overhead.",
+      "waite_upright": "Waite supplies sharply divergent readings: privation and loss, but also hope and bright prospects.",
+      "interpretive_tension": "Hope may coexist with disappointment rather than erase it. The repeated act of pouring asks how replenishment happens.",
+      "golden_dawn": {
+        "title": "The Daughter of the Firmament; the Dweller between the Waters",
+        "attribution": "Aquarius",
+        "hebrew_letter": "Tzaddi צ"
+      }
+    },
+    "The Moon": {
+      "artwork": "Dog and wolf face the moon; a crayfish emerges from water; a winding path passes between distant towers.",
+      "waite_upright": "Darkness, uncertainty, error, deception and dangers in Waite's divinatory list.",
+      "interpretive_tension": "Uncertainty is not evidence of deception. The familiar and the wild can be equally disturbed by incomplete knowledge.",
+      "golden_dawn": {
+        "title": "The Ruler of Flux and Reflux; the Child of the Sons of the Mighty",
+        "attribution": "Pisces",
+        "hebrew_letter": "Qoph ק"
+      }
+    },
+    "The Sun": {
+      "artwork": "A bare child rides a white horse beneath a radiant sun; red banner, wall and sunflowers.",
+      "waite_upright": "Contentment, material happiness and harmonious union.",
+      "interpretive_tension": "Visibility and delight need not be naivety. What changes when something can be enjoyed openly?",
+      "golden_dawn": {
+        "title": "The Lord of the Fire of the World",
+        "attribution": "Sun",
+        "hebrew_letter": "Resh ר"
+      }
+    },
+    "Judgement": {
+      "artwork": "An angel sounds a trumpet marked with a cross; adults and a child rise from open coffins, surrounded by water and mountains.",
+      "waite_upright": "Renewal and change of position; Waite also records a contradictory association with loss in litigation.",
+      "interpretive_tension": "A summons may invite reassessment rather than condemnation. Which old identity can answer a new call?",
+      "golden_dawn": {
+        "title": "The Spirit of the Primal Fire",
+        "attribution": "Fire",
+        "hebrew_letter": "Shin ש"
+      }
+    },
+    "The World": {
+      "artwork": "A dancing figure inside an oval wreath holds two wands; four living creatures occupy the corners.",
+      "waite_upright": "Achievement, recompense, travel and change of place.",
+      "interpretive_tension": "Completion can make room for another cycle. Closure is distinct from possessing everything forever.",
+      "golden_dawn": {
+        "title": "The Great One of the Night of Time",
+        "attribution": "Saturn",
+        "hebrew_letter": "Tau ת"
+      }
+    },
+    "Ace of Wands": {
+      "artwork": "A cloud-hand offers a sprouting staff; a river, trees and a distant castle occupy the ground below.",
+      "waite_upright": "Creation, invention, enterprise and a first impulse; Waite also notes alternative material benefits.",
+      "interpretive_tension": "A spark supplies energy, not a complete plan. Test what deserves to be animated.",
+      "golden_dawn": {
+        "title": "The Root of the Powers of Fire",
+        "attribution": "Root of Fire"
+      }
+    },
+    "Two of Wands": {
+      "artwork": "A figure holds a small globe on a battlement; one wand is fixed to the wall and another is in hand; sea and land lie beyond.",
+      "waite_upright": "Waite contrasts wealth and grandeur with disappointment or dissatisfaction amid possession.",
+      "interpretive_tension": "The imagined world exceeds the achieved one. Is the desire to expand genuine curiosity or unhappiness in an already secure position?",
+      "golden_dawn": {
+        "title": "The Lord of Dominion",
+        "attribution": "Mars in Aries"
+      }
+    },
+    "Three of Wands": {
+      "artwork": "A cloaked figure overlooks ships moving across water; three staffs stand upright, one held in the hand.",
+      "waite_upright": "Established enterprise, trade, discovery, effort and capable cooperation.",
+      "interpretive_tension": "Sending something into the world brings anticipation and dependence on distant events. What is already in motion, and which partners matter?",
+      "golden_dawn": {
+        "title": "The Lord of Established Strength",
+        "attribution": "Sun in Aries"
+      }
+    },
+    "Four of Wands": {
+      "artwork": "A fruit-and-flower garland spans four wands; figures lift bouquets before a manor or settlement.",
+      "waite_upright": "Domestic harvest, refuge, peace, concord, celebration and completed work.",
+      "interpretive_tension": "Celebration marks a threshold, not a guarantee of permanence. Is the structure a shared refuge or a temporary occasion?",
+      "golden_dawn": {
+        "title": "The Lord of Perfected Work",
+        "attribution": "Venus in Aries"
+      }
+    },
+    "Five of Wands": {
+      "artwork": "Five figures raise staves that intersect; no certain victor or lethal injury is pictured.",
+      "waite_upright": "Mock fighting and vigorous competition, especially in pursuit of wealth or success.",
+      "interpretive_tension": "Friction may be practice, rivalry or needless chaos. The image cannot alone establish hostile motives.",
+      "golden_dawn": {
+        "title": "The Lord of Strife",
+        "attribution": "Saturn in Leo"
+      }
+    },
+    "Six of Wands": {
+      "artwork": "A mounted person wears laurel and carries a laurel-topped wand; a crowd walks alongside.",
+      "waite_upright": "Victory, welcome news and hope crowned with its object.",
+      "interpretive_tension": "Recognition and achievement are related but distinct. Who benefits from the victory beyond the person being applauded?",
+      "golden_dawn": {
+        "title": "The Lord of Victory",
+        "attribution": "Jupiter in Leo"
+      }
+    },
+    "Seven of Wands": {
+      "artwork": "A figure on higher ground confronts six rising wands; uneven footing and a defensive stance.",
+      "waite_upright": "Valour, argument, negotiations and competition, with advantage from one's position.",
+      "interpretive_tension": "An advantage can require continual defense. What is worth standing for, and what can be relinquished?",
+      "golden_dawn": {
+        "title": "The Lord of Valour",
+        "attribution": "Mars in Leo"
+      }
+    },
+    "Eight of Wands": {
+      "artwork": "Eight staves fly diagonally over open land and water; no human figure interrupts their flight.",
+      "waite_upright": "Speed, activity, urgent communication, hope and love in motion.",
+      "interpretive_tension": "Movement can clarify or outrun judgment. Which decisions are already travelling faster than reflection?",
+      "golden_dawn": {
+        "title": "The Lord of Swiftness",
+        "attribution": "Mercury in Sagittarius"
+      }
+    },
+    "Nine of Wands": {
+      "artwork": "A bandaged figure grips one staff and watches a row of eight upright staves behind.",
+      "waite_upright": "Strength under opposition, defense, delay and suspension.",
+      "interpretive_tension": "Past wounds may sharpen vigilance or keep an old battle alive. Is guardedness still suited to the present?",
+      "golden_dawn": {
+        "title": "The Lord of Great Strength",
+        "attribution": "Moon in Sagittarius"
+      }
+    },
+    "Ten of Wands": {
+      "artwork": "A bent figure carries all ten staffs together toward a distant town; the burden obscures the view.",
+      "waite_upright": "Oppression is central; Waite also links burdens to gain, fortune and success, or to false appearances.",
+      "interpretive_tension": "Achievement may create its own weight. Carrying everything can obscure the destination.",
+      "golden_dawn": {
+        "title": "The Lord of Oppression",
+        "attribution": "Saturn in Sagittarius"
+      }
+    },
+    "Page of Wands": {
+      "artwork": "A young figure examines a tall staff in an arid landscape; the garment bears salamanders.",
+      "waite_upright": "A messenger, news, testimony and the youthful qualities of the suit; not necessarily a particular person.",
+      "interpretive_tension": "A message or spark can be tested without treating enthusiasm as evidence of maturity.",
+      "golden_dawn": {
+        "title": "The Princess of the Shining Flame; the Rose of the Palace of Fire",
+        "attribution": "Earth of Fire"
+      }
+    },
+    "Knight of Wands": {
+      "artwork": "A rearing horse, plumed helmet, salamander-patterned tunic, and desert hills.",
+      "waite_upright": "Departure, absence, change of residence and movement.",
+      "interpretive_tension": "Intensity can enable departure but tells us little about sustained arrival. Is speed serving a direction?",
+      "golden_dawn": {
+        "title": "The Lord of the Flame and Lightning; the King of the Spirits of Fire",
+        "attribution": "Fire of Fire",
+        "court_range": "20° Scorpio – 20° Sagittarius"
+      }
+    },
+    "Queen of Wands": {
+      "artwork": "A seated figure holds a sunflower and staff; lion motifs frame the throne and a black cat sits in front.",
+      "waite_upright": "Warmth, friendliness and loyalty; Waite also associates the card with business success and material interest.",
+      "interpretive_tension": "Confidence can be generous without seeking approval. Attraction need not imply availability or submission.",
+      "golden_dawn": {
+        "title": "The Queen of the Thrones of Flame",
+        "attribution": "Water of Fire",
+        "court_range": "20° Pisces – 20° Aries"
+      }
+    },
+    "King of Wands": {
+      "artwork": "A king with a sprouting staff sits amid lion and salamander imagery; a small salamander lies near his feet.",
+      "waite_upright": "Honesty, conscientiousness and favorable news in Waite's traditional list.",
+      "interpretive_tension": "Vision and leadership can inspire an undertaking or monopolize its direction. Who is responsible for the consequences of the vision?",
+      "golden_dawn": {
+        "title": "The Prince of the Chariot of Fire",
+        "attribution": "Air of Fire",
+        "court_range": "20° Cancer – 20° Leo"
+      }
+    },
+    "Ace of Cups": {
+      "artwork": "A cloud-hand holds an overflowing chalice above lilies; a descending dove carries a cross-marked wafer; droplets and streams fall from the cup.",
+      "waite_upright": "Joy, a sincere heart, home, nourishment, abundance and fertility; sacred nourishment in the imagery.",
+      "interpretive_tension": "An inner source of feeling differs from an offer received from another. What needs nourishment, and what already overflows?",
+      "golden_dawn": {
+        "title": "The Root of the Powers of Water",
+        "attribution": "Root of Water"
+      }
+    },
+    "Two of Cups": {
+      "artwork": "Two people raise cups toward one another; a caduceus and winged lion appear above them.",
+      "waite_upright": "Love, friendship, affinity, attraction, sympathy and union.",
+      "interpretive_tension": "Mutual exchange is not possession. Does each cup have something of its own to offer?",
+      "golden_dawn": {
+        "title": "The Lord of Love",
+        "attribution": "Venus in Cancer"
+      }
+    },
+    "Three of Cups": {
+      "artwork": "Three figures raise cups in a circle among fruit and harvest vines.",
+      "waite_upright": "Fulfillment, solace, healing, celebration and abundant conclusion.",
+      "interpretive_tension": "Joy can be sustained by friendship and shared resources, not only a romantic pair. What group makes room for the querent?",
+      "golden_dawn": {
+        "title": "The Lord of Abundance",
+        "attribution": "Mercury in Cancer"
+      }
+    },
+    "Four of Cups": {
+      "artwork": "A seated figure folds his arms beneath a tree; three cups stand on the ground; a cloud-hand offers a fourth.",
+      "waite_upright": "Weariness, aversion, dissatisfaction and pleasure mixed with satiety; another offer fails to console.",
+      "interpretive_tension": "A refusal may be an overlooked chance or a discerning rejection of more of the same. What would actually satisfy?",
+      "golden_dawn": {
+        "title": "The Lord of Blended Pleasure",
+        "attribution": "Moon in Cancer"
+      }
+    },
+    "Five of Cups": {
+      "artwork": "A dark-cloaked person faces spilled cups; two remain upright behind; a bridge leads toward a distant structure.",
+      "waite_upright": "Loss and something remaining; inheritance or marriage not matching expectations are alternate associations.",
+      "interpretive_tension": "What has spilled deserves acknowledgement. What remains is not compensation by decree, but may affect the next choice.",
+      "golden_dawn": {
+        "title": "The Lord of Loss in Pleasure",
+        "attribution": "Mars in Scorpio"
+      }
+    },
+    "Six of Cups": {
+      "artwork": "In an enclosed old garden a larger child offers a flower-filled cup to a smaller child; the other vessels hold flowers too; a figure recedes in the background.",
+      "waite_upright": "Past pleasures, childhood and vanished things; Waite also records an alternative of new relations and surroundings.",
+      "interpretive_tension": "Memory can preserve affection or obscure present conditions. A gift can be received anew rather than requiring a return to its original giver.",
+      "golden_dawn": {
+        "title": "The Lord of Pleasure",
+        "attribution": "Sun in Scorpio"
+      }
+    },
+    "Seven of Cups": {
+      "artwork": "Seven cloud-borne cups display a head, shrouded figure, serpent, castle, jewels, wreath and dragon before a silhouette.",
+      "waite_upright": "Imagination, visions, desires and possibilities that may not produce durable attainment.",
+      "interpretive_tension": "Distinguish an image of fulfillment from the means to achieve it. A fantasy can reveal a desire without proving the plan.",
+      "golden_dawn": {
+        "title": "The Lord of Illusionary Success",
+        "attribution": "Venus in Scorpio"
+      }
+    },
+    "Eight of Cups": {
+      "artwork": "A cloaked traveller turns away from eight stacked cups toward rocky terrain under the moon.",
+      "waite_upright": "A matter declining in significance or a departure; Waite also records apparently contrary meanings such as joy and modesty.",
+      "interpretive_tension": "Withdrawal can be a revaluation rather than simply defeat. Some things have value without being worth continued pursuit.",
+      "golden_dawn": {
+        "title": "The Lord of Abandoned Success",
+        "attribution": "Saturn in Pisces"
+      }
+    },
+    "Nine of Cups": {
+      "artwork": "A seated figure folds his arms before a blue-covered stand displaying nine cups.",
+      "waite_upright": "Contentment, satisfaction, physical well-being, advantage and success.",
+      "interpretive_tension": "Enjoyment can be genuine or become a defense against wanting more. Who shares the abundance, if anyone?",
+      "golden_dawn": {
+        "title": "The Lord of Material Happiness",
+        "attribution": "Jupiter in Pisces"
+      }
+    },
+    "Ten of Cups": {
+      "artwork": "A rainbow of ten cups arches over an embracing pair and dancing children; a home stands in the distance.",
+      "waite_upright": "Wholehearted contentment, fulfilled love, friendship and the home or community.",
+      "interpretive_tension": "The image of a happy household is not proof a particular household is happy. What practices make belonging real?",
+      "golden_dawn": {
+        "title": "The Lord of Perfected Success",
+        "attribution": "Mars in Pisces"
+      }
+    },
+    "Page of Cups": {
+      "artwork": "A youthful figure holds a cup containing a surprising fish; waves roll behind.",
+      "waite_upright": "News, a helpful messenger, study, reflection and meditation.",
+      "interpretive_tension": "The unexpected may deserve curiosity rather than immediate belief. A feeling or message can be explored before acting.",
+      "golden_dawn": {
+        "title": "The Princess of the Waters; the Lotus of the Palace of the Floods",
+        "attribution": "Earth of Water"
+      }
+    },
+    "Knight of Cups": {
+      "artwork": "A quiet white horse, winged helmet, golden cup held forward, and a stream across the landscape.",
+      "waite_upright": "An arrival, approach, messenger, advance, proposition or invitation. The darker meanings of trickery appear in Waite's reversed list, not automatically here.",
+      "interpretive_tension": "An offer is not its fulfillment. Sincerity, imagination and reliability are separate questions.",
+      "golden_dawn": {
+        "title": "The Lord of the Waves and the Waters; the King of the Hosts of the Sea",
+        "attribution": "Fire of Water",
+        "court_range": "20° Aquarius – 20° Pisces"
+      }
+    },
+    "Queen of Cups": {
+      "artwork": "A seated figure contemplates an elaborate closed chalice at the water's edge; carved sea figures decorate the throne.",
+      "waite_upright": "Devotion, loving intelligence, vision, pleasure, wisdom and service.",
+      "interpretive_tension": "Feeling can be cherished and protected rather than constantly displayed. Compassion and discernment belong together.",
+      "golden_dawn": {
+        "title": "The Queen of the Thrones of the Waters",
+        "attribution": "Water of Water",
+        "court_range": "20° Gemini – 20° Cancer"
+      }
+    },
+    "King of Cups": {
+      "artwork": "A king holds cup and sceptre while his stone throne stands amid waves; a ship and leaping fish appear nearby.",
+      "waite_upright": "Responsibility, creative intelligence, fairness, art, science and helpful authority.",
+      "interpretive_tension": "Composure does not mean absence of feeling. Is steadiness a capacity for support or a way of keeping emotion inaccessible?",
+      "golden_dawn": {
+        "title": "The Prince of the Chariot of the Waters",
+        "attribution": "Air of Water",
+        "court_range": "20° Libra – 20° Scorpio"
+      }
+    },
+    "Ace of Swords": {
+      "artwork": "A cloud-hand grips a vertical sword piercing a crown decorated with greenery; mountains below.",
+      "waite_upright": "Triumph, force, conquest and intensity in both love and hatred.",
+      "interpretive_tension": "A sharp insight can cut through confusion or cut too much. What distinction actually matters?",
+      "golden_dawn": {
+        "title": "The Root of the Powers of Air",
+        "attribution": "Root of Air"
+      }
+    },
+    "Two of Swords": {
+      "artwork": "A blindfolded seated figure crosses two swords; rocky water and a crescent moon lie behind.",
+      "waite_upright": "Equilibrium, cautious concord and qualified peace despite armed opposition.",
+      "interpretive_tension": "A stalemate can protect a fragile peace or suspend a decision. What information is missing?",
+      "golden_dawn": {
+        "title": "The Lord of Peace Restored",
+        "attribution": "Moon in Libra"
+      }
+    },
+    "Three of Swords": {
+      "artwork": "Three blades pierce a red heart against a rain-filled sky; no individual perpetrator appears.",
+      "waite_upright": "Division, rupture, absence, separation and delay.",
+      "interpretive_tension": "Pain does not specify who is at fault. Naming a wound can be useful without inventing the person who caused it.",
+      "golden_dawn": {
+        "title": "The Lord of Sorrow",
+        "attribution": "Saturn in Libra"
+      }
+    },
+    "Four of Swords": {
+      "artwork": "A recumbent stone effigy, three swords suspended above, one below, and a stained-glass window.",
+      "waite_upright": "Retreat, solitude, vigilance and repose; tomb imagery also informed the design.",
+      "interpretive_tension": "Rest can be an active suspension of conflict. Avoid treating silence as necessarily surrender or literal death.",
+      "golden_dawn": {
+        "title": "The Lord of Rest from Strife",
+        "attribution": "Jupiter in Libra"
+      }
+    },
+    "Five of Swords": {
+      "artwork": "A disdainful figure holds three swords while two remain on the ground; two dejected figures retreat; jagged clouds remain.",
+      "waite_upright": "Loss, dishonor, degradation and destruction despite possession of the field.",
+      "interpretive_tension": "Victory over someone may leave everyone poorer. What was won besides the right to call oneself the winner?",
+      "golden_dawn": {
+        "title": "The Lord of Defeat",
+        "attribution": "Venus in Aquarius"
+      }
+    },
+    "Six of Swords": {
+      "artwork": "A ferryman poles a boat carrying two passengers and six upright swords; rough and calmer water meet.",
+      "waite_upright": "A route, journey, messenger, practical expedient or transition.",
+      "interpretive_tension": "Movement need not erase the burden brought aboard. The destination is not pictured as a certainty.",
+      "golden_dawn": {
+        "title": "The Lord of Earned Success",
+        "attribution": "Mercury in Aquarius"
+      }
+    },
+    "Seven of Swords": {
+      "artwork": "A figure carries five swords while two remain behind; the figure glances toward a distant camp.",
+      "waite_upright": "A design, attempt, hope or plan; quarrels and potential failure are competing readings.",
+      "interpretive_tension": "Secrecy may be strategy, self-protection or dishonesty, but the card alone cannot decide which.",
+      "golden_dawn": {
+        "title": "The Lord of Unstable Effort",
+        "attribution": "Moon in Aquarius"
+      }
+    },
+    "Eight of Swords": {
+      "artwork": "A blindfolded, bound figure stands among swords on wet ground; there is an apparent gap in the enclosure.",
+      "waite_upright": "Constraint, conflict, crisis, criticism and power restricted.",
+      "interpretive_tension": "Visible possibilities do not establish that leaving is safe or easy. Distinguish limits imposed by circumstances from limits imposed by beliefs.",
+      "golden_dawn": {
+        "title": "The Lord of Shortened Force",
+        "attribution": "Jupiter in Gemini"
+      }
+    },
+    "Nine of Swords": {
+      "artwork": "A figure sits up in bed covering their face; nine swords fill the dark background; the quilt carries patterned squares.",
+      "waite_upright": "Despair, disappointment, failure, anxiety and distress in Waite's historical list.",
+      "interpretive_tension": "The image depicts suffering rather than verifying what its fears anticipate. What is known outside the thought itself?",
+      "golden_dawn": {
+        "title": "The Lord of Despair and Cruelty",
+        "attribution": "Mars in Gemini"
+      }
+    },
+    "Ten of Swords": {
+      "artwork": "A prone figure bears ten blades; the sky is black, while a band of light appears at the horizon.",
+      "waite_upright": "Pain, affliction, tears and desolation; Waite explicitly notes it is not specifically a prediction of violent death.",
+      "interpretive_tension": "An ending can be devastating without confirming total ruin. The dawn does not require the person to feel hopeful immediately.",
+      "golden_dawn": {
+        "title": "The Lord of Ruin",
+        "attribution": "Sun in Gemini"
+      }
+    },
+    "Page of Swords": {
+      "artwork": "A young figure holds a sword aloft on uneven ground; clouds and windblown trees surround the figure.",
+      "waite_upright": "Vigilance, examination, observation and intelligence gathering.",
+      "interpretive_tension": "Curiosity can serve understanding or become suspicious surveillance. What deserves to be checked directly?",
+      "golden_dawn": {
+        "title": "The Princess of the Rushing Winds; the Lotus of the Palace of Air",
+        "attribution": "Earth of Air"
+      }
+    },
+    "Knight of Swords": {
+      "artwork": "An armored rider charges with a raised sword; horse and trees show the force of the wind.",
+      "waite_upright": "Skill, bravery, defense, conflict, wrath and opposition.",
+      "interpretive_tension": "Decisiveness can be competence or impetuosity. Ask what the charge is toward before applauding its speed.",
+      "golden_dawn": {
+        "title": "The Lord of the Wind and the Breezes; the King of the Spirits of Air",
+        "attribution": "Fire of Air",
+        "court_range": "20° Taurus – 20° Gemini"
+      }
+    },
+    "Queen of Swords": {
+      "artwork": "A queen raises a sword while extending her free hand; butterflies decorate the throne and clouds gather beneath.",
+      "waite_upright": "Separation, absence, mourning and privation are prominent traditional meanings.",
+      "interpretive_tension": "Experience can make hospitality more selective. A boundary may coexist with an open hand.",
+      "golden_dawn": {
+        "title": "The Queen of the Thrones of Air",
+        "attribution": "Water of Air",
+        "court_range": "20° Virgo – 20° Libra"
+      }
+    },
+    "King of Swords": {
+      "artwork": "A frontal king holds an unsheathed sword; butterflies and crescent-like motifs decorate the throne.",
+      "waite_upright": "Judgment, command, intellectual force, office and authority; the image echoes justice.",
+      "interpretive_tension": "Sound judgment and dominance are not interchangeable. Is the standard applied fairly, including to the person who sets it?",
+      "golden_dawn": {
+        "title": "The Prince of the Chariot of the Winds",
+        "attribution": "Air of Air",
+        "court_range": "20° Capricorn – 20° Aquarius"
+      }
+    },
+    "Ace of Pentacles": {
+      "artwork": "A cloud-hand offers a coin above a garden; a hedge arch opens toward mountains and a path.",
+      "waite_upright": "Contentment, material opportunity, gold and welcome intelligence.",
+      "interpretive_tension": "A tangible opportunity still requires a route and cultivation. What can be realized rather than merely desired?",
+      "golden_dawn": {
+        "title": "The Root of the Powers of Earth",
+        "attribution": "Root of Earth"
+      }
+    },
+    "Two of Pentacles": {
+      "artwork": "A standing figure balances two coins inside an infinity-shaped loop; ships rise and fall on waves behind.",
+      "waite_upright": "Recreation, messages and activity, but also agitation, obstacles and complications.",
+      "interpretive_tension": "Flexibility is useful until perpetual balance becomes exhausting. Is the motion necessary or sustainable?",
+      "golden_dawn": {
+        "title": "The Lord of Harmonious Change",
+        "attribution": "Jupiter in Capricorn"
+      }
+    },
+    "Three of Pentacles": {
+      "artwork": "A worker stands on a bench beneath stone arches; two other figures examine the work with a plan-like object.",
+      "waite_upright": "Skilled labor, trade, craft, standing and recognition.",
+      "interpretive_tension": "Competence and social recognition depend on coordination. Who contributes design, effort and evaluation?",
+      "golden_dawn": {
+        "title": "The Lord of Material Works",
+        "attribution": "Mars in Capricorn"
+      }
+    },
+    "Four of Pentacles": {
+      "artwork": "A figure clasps a coin to the chest, balances another on the head and pins two beneath the feet; city skyline behind.",
+      "waite_upright": "Security of possessions, retention, gifts and inheritance.",
+      "interpretive_tension": "What is protected by holding tightly, and what freedom might the grip restrict?",
+      "golden_dawn": {
+        "title": "The Lord of Earthly Power",
+        "attribution": "Sun in Capricorn"
+      }
+    },
+    "Five of Pentacles": {
+      "artwork": "Two travellers pass a glowing pentacle-patterned window in snow; one uses crutches.",
+      "waite_upright": "Material hardship and want; Waite also preserves apparently incompatible readings of connection and companionship.",
+      "interpretive_tension": "Scarcity can coexist with affinity. A visible shelter does not prove it is accessible, but it prompts attention to possible assistance.",
+      "golden_dawn": {
+        "title": "The Lord of Material Trouble",
+        "attribution": "Mercury in Taurus"
+      }
+    },
+    "Six of Pentacles": {
+      "artwork": "A standing figure holds scales and distributes coins to kneeling recipients.",
+      "waite_upright": "Gifts, attention, assistance and present material prosperity.",
+      "interpretive_tension": "A gift can relieve inequality while preserving a power imbalance. What are its terms, and is reciprocity expected?",
+      "golden_dawn": {
+        "title": "The Lord of Material Success",
+        "attribution": "Moon in Taurus"
+      }
+    },
+    "Seven of Pentacles": {
+      "artwork": "A worker leans on a tool and studies a cluster of pentacles among leaves; his posture suggests evaluation.",
+      "waite_upright": "Money, business and exchange; Waite admits contradictory associations with quarrels, innocence and resourcefulness.",
+      "interpretive_tension": "Effort and actual return must be distinguished. Patience may be cultivation, or it may conceal an investment that is not bearing fruit.",
+      "golden_dawn": {
+        "title": "The Lord of Success Unfulfilled",
+        "attribution": "Saturn in Taurus"
+      }
+    },
+    "Eight of Pentacles": {
+      "artwork": "A seated craftsperson works on a coin; others are displayed vertically, while the town lies in the distance.",
+      "waite_upright": "Employment, craftsmanship, skill, commissions and preparatory work.",
+      "interpretive_tension": "Repetition can develop skill or narrow attention. What does the practice produce over time?",
+      "golden_dawn": {
+        "title": "The Lord of Prudence",
+        "attribution": "Sun in Virgo"
+      }
+    },
+    "Nine of Pentacles": {
+      "artwork": "A finely dressed figure stands among vines with a hooded bird on the glove; a snail is visible near the ground.",
+      "waite_upright": "Prudence, safety, accomplishment, success and discernment.",
+      "interpretive_tension": "Earned comfort can support independence without establishing isolation as the ideal. What enables the enjoyment?",
+      "golden_dawn": {
+        "title": "The Lord of Material Gain",
+        "attribution": "Venus in Virgo"
+      }
+    },
+    "Ten of Pentacles": {
+      "artwork": "Coins overlay a courtyard scene; an elder, adults, child and dogs gather near an archway.",
+      "waite_upright": "Wealth, family affairs, lineage, accumulated records and the household.",
+      "interpretive_tension": "Durable resources may pass across generations, but family continuity can carry obligations as well as security.",
+      "golden_dawn": {
+        "title": "The Lord of Wealth",
+        "attribution": "Mercury in Virgo"
+      }
+    },
+    "Page of Pentacles": {
+      "artwork": "A young person raises a coin at eye level in a green field; tilled ground and mountains lie beyond.",
+      "waite_upright": "Application, study, scholarship, reflection, news and management.",
+      "interpretive_tension": "A concrete ambition deserves practice and a plan. A potential resource is not yet an achievement.",
+      "golden_dawn": {
+        "title": "The Princess of the Echoing Hills; the Rose of the Palace of Earth",
+        "attribution": "Earth of Earth"
+      }
+    },
+    "Knight of Pentacles": {
+      "artwork": "A still dark horse faces a plowed landscape while a knight presents a coin.",
+      "waite_upright": "Responsibility, practical usefulness, service and rectitude.",
+      "interpretive_tension": "Reliability can be strength or stagnation. The stationary horse invites a question about whether progress is deliberate or merely deferred.",
+      "golden_dawn": {
+        "title": "The Lord of the Wide and Fertile Land; the King of the Spirits of Earth",
+        "attribution": "Fire of Earth",
+        "court_range": "20° Leo – 20° Virgo"
+      }
+    },
+    "Queen of Pentacles": {
+      "artwork": "A queen cradles a coin amid lush plants; a rabbit appears near the foreground; the throne bears animal carvings.",
+      "waite_upright": "Generosity, plenty, security and liberty.",
+      "interpretive_tension": "Material care can sustain freedom, but it need not mean doing every task oneself. What makes nourishment sustainable?",
+      "golden_dawn": {
+        "title": "The Queen of the Thrones of Earth",
+        "attribution": "Water of Earth",
+        "court_range": "20° Sagittarius – 20° Capricorn"
+      }
+    },
+    "King of Pentacles": {
+      "artwork": "A king holds coin and sceptre on a bull-adorned throne; grapes cover his garment and a castle appears behind.",
+      "waite_upright": "Practical intelligence, business aptitude, material achievement and competence.",
+      "interpretive_tension": "Stewardship differs from possession as a display of status. Who is made secure by the resources?",
+      "golden_dawn": {
+        "title": "The Prince of the Chariot of Earth",
+        "attribution": "Air of Earth",
+        "court_range": "20° Aries – 20° Taurus"
+      }
+    }
+  }
+}

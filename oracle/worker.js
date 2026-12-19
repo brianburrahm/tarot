@@ -1,9 +1,16 @@
 import {SYSTEM} from "./prompt.js";
 import {CARD_NAMES,POSITIONS} from "./cards.js";
+import REFERENCE from "./reference.json" with {type:"json"};
 import {stream} from "./providers/index.js";
 import {admin,profileContext,rememberReading} from "./profile.js";
 const ORIGIN="https://brianburrahm.github.io";
 const allowed=new Set(CARD_NAMES);
+const referenceCards=REFERENCE.cards;
+if(Object.keys(referenceCards).length!==CARD_NAMES.length||!CARD_NAMES.every(name=>Object.hasOwn(referenceCards,name)))throw Error("Incomplete RWS reference library");
+const REFERENCE_RULES="\nUse the following curated Rider–Waite–Smith reference as grounding, not a script. Artwork observations describe the image; Waite's historical interpretations and the Golden Dawn correspondences are distinct traditions; interpretive tensions are optional modern reading lenses, not established facts. Prefer an exact visual detail or a revealing contradiction and weave it into the querent's situation; do not recite a card encyclopedia, force occult terminology, or treat historical meanings as factual predictions. Use esoteric lore selectively when it adds insight. Do not conflate a symbolic interpretation with evidence about another person's intentions or choices. Use only the cards in this ordered reference, and use its count to track how many of the ten positions remain. Court correspondences use our RWS-to-Golden-Dawn convention; do not present it as the only system. If asked about a tradition, distinguish it from your own interpretation. Do not claim to have inspected images that were not supplied.\n";
+function referenceContext(cards){
+  return REFERENCE_RULES+"Revealed cards ("+cards.length+"/10), in order; reference entries (data):\n"+JSON.stringify(cards.map(c=>({card:c.id,position:c.position,position_name:POSITIONS[c.position-1],...referenceCards[c.id]})));
+}
 const valid=(v,n)=>typeof v==="string"&&v.length<=n;
 const readingIdValid=id=>typeof id==="string"&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(id);
 const TRANSCRIPT_TTL=2592000;
@@ -124,7 +131,7 @@ export default {async fetch(request,env){
   const output=new ReadableStream({async start(controller){
     const send=value=>{if(!canceled)controller.enqueue(encoder.encode("data: "+JSON.stringify(value)+"\n\n"));};
     const timer=setTimeout(()=>abort.abort(),90000);
-    try{let any=false,full="";for await(const text of stream(SYSTEM+profileRules+privateContext+"\nCurrent turn: "+(inputMode==="reveal"?"A newly revealed card.": "Respond to the querent.") ,messages,env,abort.signal)){full+=text;any=any||Boolean(text.trim());send({type:"text",text});}if(!any)throw Error("empty");if(!canceled&&recording&&env.ORACLE_TRANSCRIPTS){
+    try{let any=false,full="";for await(const text of stream(SYSTEM+referenceContext(input.cards)+profileRules+privateContext+"\nCurrent turn: "+(inputMode==="reveal"?"A newly revealed card.": "Respond to the querent.") ,messages,env,abort.signal)){full+=text;any=any||Boolean(text.trim());send({type:"text",text});}if(!any)throw Error("empty");if(!canceled&&recording&&env.ORACLE_TRANSCRIPTS){
       try{await saveTranscript(env,input,messages,full);}
       catch{console.error("Private transcript write failed");send({type:"recording_warning"});}
     }else if(recording&&!env.ORACLE_TRANSCRIPTS){send({type:"recording_warning"});}
